@@ -29,7 +29,12 @@ export type SlideMotionType =
   | 'doc_highlight'
   | 'quota_drop'
   | 'donut_43'
-  | 'cost_bars';
+  | 'cost_bars'
+  | 'water_hike'
+  | 'water_causes'
+  | 'water_efforts'
+  | 'water_negotiation'
+  | 'water_future';
 
 export interface SlideHighlightRect {
   topPct: number;

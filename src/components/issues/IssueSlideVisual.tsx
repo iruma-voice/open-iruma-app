@@ -68,7 +68,7 @@ export default function IssueSlideVisual({
             開示公文書 (208) 市長説明報告書
           </span>
         </div>
-      ) : motionType === 'map_stamps' ? (
+      ) : motionType === 'map_stamps' || motionType === 'water_causes' ? (
         <div className="w-full h-full bg-white pt-1 pb-9 px-1 flex items-center justify-center">
           <img
             src={visual.image}
@@ -282,6 +282,161 @@ export default function IssueSlideVisual({
               />
             </div>
           </div>
+        </div>
+      )}
+
+      {motionType === 'water_hike' && isActive && (
+        <div
+          key={animKey}
+          className="absolute inset-0 pointer-events-none flex flex-col justify-between p-2.5"
+        >
+          <motion.div
+            initial={{ opacity: 0, scale: 0.85, y: -6 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ type: 'spring', stiffness: 320, damping: 20, delay: 0.25 }}
+            className="self-end mt-5 px-2.5 py-1 rounded-lg border-2 border-rose-600 bg-white/95 text-rose-700 text-[10.5px] font-black shadow-sm"
+          >
+            27年ぶり改定：水道 +35% ／ 下水 +33%
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35, delay: 0.4 }}
+            className="rounded-lg bg-white/95 border border-slate-300 px-2.5 py-1.5 shadow-sm flex items-center justify-between gap-2 text-[10.5px]"
+          >
+            <span className="font-extrabold text-slate-700">一般家庭標準（月20m³）</span>
+            <span className="font-black text-rose-700">月 +1,325円（年 +15,900円）</span>
+          </motion.div>
+        </div>
+      )}
+
+      {motionType === 'water_causes' && isActive && (
+        <div
+          key={animKey}
+          className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/50 to-transparent pt-6 pb-2 px-2.5 flex flex-col gap-1.5 pointer-events-none"
+        >
+          <div className="flex flex-wrap gap-1">
+            {[
+              { label: '県水 約21%増', cls: 'bg-rose-600 text-white', delay: 0.12 },
+              { label: '耐震化 261.6億円', cls: 'bg-amber-600 text-white', delay: 0.28 },
+              { label: '下水 ▲4,157万円', cls: 'bg-[#1E3A5F] text-white', delay: 0.44 },
+            ].map((item) => (
+              <motion.span
+                key={item.label}
+                initial={{ opacity: 0, scale: 0.7, y: 6 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                transition={{ type: 'spring', stiffness: 360, damping: 20, delay: item.delay }}
+                className={`inline-flex items-center px-2 py-0.5 rounded text-[10.5px] font-black shadow-xs ${item.cls}`}
+              >
+                {item.label}
+              </motion.span>
+            ))}
+          </div>
+          <motion.div
+            initial={{ opacity: 0, x: -10 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.35, delay: 0.58 }}
+            className="text-[10.5px] font-extrabold text-amber-200"
+          >
+            2026年4月県水値上げ＋10年更新＋R7下水赤字転落
+          </motion.div>
+        </div>
+      )}
+
+      {motionType === 'water_efforts' && isActive && (
+        <div
+          key={animKey}
+          className="absolute inset-0 pointer-events-none flex flex-col justify-between p-2.5"
+        >
+          <div className="self-end mt-5 flex flex-wrap justify-end gap-1 max-w-[88%]">
+            {[
+              { label: '✓ 職員 84→42人', delay: 0.15 },
+              { label: '✓ 電気代 ▲31%', delay: 0.3 },
+              { label: '✓ メーター 24年利用', delay: 0.45 },
+            ].map((item) => (
+              <motion.span
+                key={item.label}
+                initial={{ opacity: 0, scale: 0.8, y: -4 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                transition={{ type: 'spring', stiffness: 340, damping: 20, delay: item.delay }}
+                className="px-2 py-0.5 rounded-full bg-[#2E7D5B] text-white text-[10px] font-extrabold shadow-xs"
+              >
+                {item.label}
+              </motion.span>
+            ))}
+          </div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35, delay: 0.55 }}
+            className="rounded-lg bg-white/95 border border-amber-300 px-2.5 py-1 shadow-sm text-[10.5px] font-extrabold text-amber-900"
+          >
+            ※ 累計削減額の円単位総額は一次資料に未記載
+          </motion.div>
+        </div>
+      )}
+
+      {motionType === 'water_negotiation' && isActive && (
+        <div
+          key={animKey}
+          className="absolute inset-0 pointer-events-none flex flex-col justify-between p-2.5"
+        >
+          <motion.div
+            initial={{ opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35, delay: 0.2 }}
+            className="self-end px-2.5 py-0.5 rounded-full bg-[#1E3A5F] text-white text-[10.5px] font-extrabold shadow-xs"
+          >
+            全55団体 連絡協議会で要望
+          </motion.div>
+
+          <div className="rounded-lg bg-white/95 border border-slate-300 px-2.5 py-1.5 shadow-sm space-y-1">
+            <div className="flex items-center justify-between text-[10.5px] font-bold text-slate-700">
+              <span>改定時期：R7.4 → R8.4</span>
+              <span className="text-[#2E7D5B] font-black">1年先送り獲得</span>
+            </div>
+            <div className="space-y-0.5">
+              <div className="flex items-center justify-between text-[10px] font-bold text-slate-600">
+                <span>県水単価の圧縮</span>
+                <span className="text-[#1E3A5F] font-black">76円 → 74.74円/m³ へ圧縮</span>
+              </div>
+              <div className="relative h-2 w-full rounded-full bg-slate-200 overflow-hidden">
+                <motion.div
+                  initial={{ width: '100%' }}
+                  animate={{ width: '82%' }}
+                  transition={{ duration: 0.85, delay: 0.2, ease: 'easeInOut' }}
+                  className="absolute inset-y-0 left-0 bg-[#2E7D5B] rounded-full"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {motionType === 'water_future' && isActive && (
+        <div
+          key={animKey}
+          className="absolute inset-0 pointer-events-none flex flex-col justify-between p-2.5"
+        >
+          <motion.div
+            initial={{ opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35, delay: 0.2 }}
+            className="self-end mt-5 px-2.5 py-0.5 rounded-full bg-white/95 border border-slate-300 text-slate-800 text-[10px] font-extrabold shadow-xs"
+          >
+            福祉減免見送り（少量配慮＋分納連携）
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, x: -10 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.4, delay: 0.4 }}
+            className="self-start px-2.5 py-1 rounded-lg bg-[#1E3A5F]/95 text-white text-[10.5px] font-extrabold shadow-xs"
+          >
+            6月議会答弁：状況に応じ定期的な見直しも示唆
+          </motion.div>
         </div>
       )}
     </div>
