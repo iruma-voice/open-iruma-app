@@ -1,9 +1,9 @@
 const fs = require('fs');
 const path = require('path');
 
-const srcDir = path.resolve(__dirname, '../../00.open-iruma/06_市議会議員通信簿');
-const membersDir = path.resolve(__dirname, '../../00.open-iruma/01_議員名鑑_Members');
-const docsSrcDir = path.resolve(__dirname, '../../00.open-iruma/06_市議会議員通信簿/docs');
+const srcDir = path.resolve(__dirname, '../../content/06_市議会議員通信簿');
+const membersDir = path.resolve(__dirname, '../../content/01_議員名鑑_Members');
+const docsSrcDir = path.resolve(__dirname, '../../content/06_市議会議員通信簿/docs');
 const destDir = path.resolve(__dirname, '../src/data');
 const membersDestDir = path.join(destDir, 'members');
 const docsDestDir = path.join(destDir, 'docs');
@@ -80,7 +80,7 @@ files.forEach(f => {
     const imgMatch = memberContent.match(/!\[\[\.\.\/Attachments\/([^\]]+)\]\]/);
     if (imgMatch) {
       const imgFileName = imgMatch[1];
-      const sourceImg = path.resolve(__dirname, '../../00.open-iruma/Attachments', imgFileName);
+      const sourceImg = path.resolve(__dirname, '../../content/Attachments', imgFileName);
       if (fs.existsSync(sourceImg)) {
         const destImg = path.join(publicImagesDir, imgFileName);
         fs.copyFileSync(sourceImg, destImg);

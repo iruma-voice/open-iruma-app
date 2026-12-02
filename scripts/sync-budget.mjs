@@ -8,7 +8,7 @@ const __dirname = path.dirname(__filename);
 
 // Paths
 const ROOT_DIR = path.resolve(__dirname, '../../');
-const SOURCE_DIR = path.join(ROOT_DIR, '00.open-iruma/05_予算・財政_Budget_Finance');
+const SOURCE_DIR = path.join(ROOT_DIR, 'content/05_予算・財政_Budget_Finance');
 const MOBILE_DIR = path.join(ROOT_DIR, 'mobile');
 const BUDGET_JSON_PATH = path.join(MOBILE_DIR, 'src/data/budget_data.json');
 const ISSUES_JSON_PATH = path.join(MOBILE_DIR, 'src/data/issues_data.json');
@@ -132,7 +132,7 @@ function syncBudget() {
   }
 
   // Build raw archive source_url map
-  const RAW_ARCHIVES_DIR = path.join(ROOT_DIR, '00.open-iruma/00_議事録原本_Raw_Archives');
+  const RAW_ARCHIVES_DIR = path.join(ROOT_DIR, 'content/00_議事録原本_Raw_Archives');
   const rawArchiveMap = {};
   if (fs.existsSync(RAW_ARCHIVES_DIR)) {
     const rawMarkdownFiles = findMarkdownFiles(RAW_ARCHIVES_DIR);
@@ -261,7 +261,7 @@ function syncBudget() {
       const fileName = path.basename(imgPath);
       
       if (!absoluteImgPath || !fs.existsSync(absoluteImgPath)) {
-         const attachmentsFallbackPath = path.join(ROOT_DIR, '00.open-iruma/Attachments', fileName);
+         const attachmentsFallbackPath = path.join(ROOT_DIR, 'content/Attachments', fileName);
          if (fs.existsSync(attachmentsFallbackPath)) {
            absoluteImgPath = attachmentsFallbackPath;
          }
@@ -288,7 +288,7 @@ function syncBudget() {
       const fileName = path.basename(imgPath);
       
       if (!absoluteImgPath || !fs.existsSync(absoluteImgPath)) {
-         const attachmentsFallbackPath = path.join(ROOT_DIR, '00.open-iruma/Attachments', fileName);
+         const attachmentsFallbackPath = path.join(ROOT_DIR, 'content/Attachments', fileName);
          if (fs.existsSync(attachmentsFallbackPath)) {
            absoluteImgPath = attachmentsFallbackPath;
          }

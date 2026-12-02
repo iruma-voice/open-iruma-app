@@ -8,7 +8,7 @@ const __dirname = path.dirname(__filename);
 
 // Paths
 const ROOT_DIR = path.resolve(__dirname, '../../');
-const SOURCE_DIR = path.join(ROOT_DIR, '00.open-iruma/02_地域課題と議論_Issues_Debates');
+const SOURCE_DIR = path.join(ROOT_DIR, 'content/02_地域課題と議論_Issues_Debates');
 const MOBILE_DIR = path.join(ROOT_DIR, 'mobile');
 const ISSUES_JSON_PATH = path.join(MOBILE_DIR, 'src/data/issues_data.json');
 const PUBLIC_IMAGES_DIR = path.join(MOBILE_DIR, 'public/images');
@@ -111,7 +111,7 @@ function syncArticles() {
   }
 
   // Build raw archive source_url map
-  const RAW_ARCHIVES_DIR = path.join(ROOT_DIR, '00.open-iruma/00_議事録原本_Raw_Archives');
+  const RAW_ARCHIVES_DIR = path.join(ROOT_DIR, 'content/00_議事録原本_Raw_Archives');
   const rawArchiveMap = {};
   if (fs.existsSync(RAW_ARCHIVES_DIR)) {
     const rawMarkdownFiles = findMarkdownFiles(RAW_ARCHIVES_DIR);
@@ -222,7 +222,7 @@ function syncArticles() {
       const fileName = path.basename(imgPath);
       
       if (!absoluteImgPath || !fs.existsSync(absoluteImgPath)) {
-         const attachmentsFallbackPath = path.join(ROOT_DIR, '00.open-iruma/Attachments', fileName);
+         const attachmentsFallbackPath = path.join(ROOT_DIR, 'content/Attachments', fileName);
          if (fs.existsSync(attachmentsFallbackPath)) {
            absoluteImgPath = attachmentsFallbackPath;
          }
@@ -249,7 +249,7 @@ function syncArticles() {
       const fileName = path.basename(imgPath);
       
       if (!absoluteImgPath || !fs.existsSync(absoluteImgPath)) {
-         const attachmentsFallbackPath = path.join(ROOT_DIR, '00.open-iruma/Attachments', fileName);
+         const attachmentsFallbackPath = path.join(ROOT_DIR, 'content/Attachments', fileName);
          if (fs.existsSync(attachmentsFallbackPath)) {
            absoluteImgPath = attachmentsFallbackPath;
          }
@@ -275,6 +275,10 @@ function syncArticles() {
       id: id,
       title: data.title,
       date: data.date || '',
+      // 更新日・SEO用メタデータを任意フィールドとして引き継ぐ（空キーは配列になるため文字列型を確認）
+      updated: typeof data.updated === 'string' ? data.updated : '',
+      seo_title: typeof data.seo_title === 'string' ? data.seo_title : '',
+      seo_description: typeof data.seo_description === 'string' ? data.seo_description : '',
       tags: Array.isArray(data.tags) ? data.tags : (data.tags ? [data.tags] : []),
       status: data.status || 'draft',
       content: processedContent

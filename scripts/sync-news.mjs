@@ -8,7 +8,7 @@ const __dirname = path.dirname(__filename);
 
 // Paths
 const ROOT_DIR = path.resolve(__dirname, '../../');
-const SOURCE_DIR = path.join(ROOT_DIR, '00.open-iruma/08_お知らせ_News');
+const SOURCE_DIR = path.join(ROOT_DIR, 'content/08_お知らせ_News');
 const MOBILE_DIR = path.join(ROOT_DIR, 'mobile');
 const NEWS_JSON_PATH = path.join(MOBILE_DIR, 'src/data/news_data.json');
 
@@ -99,7 +99,7 @@ function syncNews() {
   }
 
   // Build basename -> id map from 02_地域課題と議論_Issues_Debates markdown files
-  const ISSUES_SOURCE_DIR = path.join(ROOT_DIR, '00.open-iruma/02_地域課題と議論_Issues_Debates');
+  const ISSUES_SOURCE_DIR = path.join(ROOT_DIR, 'content/02_地域課題と議論_Issues_Debates');
   const basenameToIdMap = {};
   const basenameToTitleMap = {};
   function scanIssueFiles(dir) {

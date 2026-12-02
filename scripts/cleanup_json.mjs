@@ -6,7 +6,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const ROOT_DIR = path.resolve(__dirname, '../../');
-const SOURCE_DIR = path.join(ROOT_DIR, '00.open-iruma/02_地域課題と議論_Issues_Debates');
+const SOURCE_DIR = path.join(ROOT_DIR, 'content/02_地域課題と議論_Issues_Debates');
 const ISSUES_JSON_PATH = path.join(ROOT_DIR, 'mobile/src/data/issues_data.json');
 
 function parseFrontmatter(fileContent) {

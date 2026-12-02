@@ -9,9 +9,10 @@ import remarkGfm from 'remark-gfm';
 import rehypeRaw from 'rehype-raw';
 import MarkdownRenderer from '../../../components/MarkdownRenderer';
 import { Metadata } from 'next';
-import { extractDescription } from '../../../lib/metadata';
+import { extractDescription, isArchiveIssue } from '../../../lib/metadata';
 import ArticleReaction from '../../../components/ArticleReaction';
 import TallyFeedback from '../../../components/TallyFeedback';
+import ArticleAnalyticsTracker from '../../../components/ArticleAnalyticsTracker';
 
 export async function generateStaticParams() {
   const dataPath = path.join(process.cwd(), 'src/data/issues_data.json');
@@ -34,23 +35,31 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   
   if (!issue) return {};
 
-  const description = extractDescription(issue.content) || issue.title;
+  const seoTitle = issue.seo_title || issue.title;
+  const description = extractDescription(issue.content, issue.seo_description) || issue.title;
+  const isArchive = isArchiveIssue(issue);
 
   const dynamicImagePath = path.join(process.cwd(), 'public', 'images', 'ogp', `issue-${resolvedParams.id}.png`);
   const imageUrl = fs.existsSync(dynamicImagePath) ? `/images/ogp/issue-${resolvedParams.id}.png` : '/images/ogp/top.png';
 
   return {
-    title: issue.title,
+    title: seoTitle,
     description,
+    alternates: {
+      canonical: `/issues/${resolvedParams.id}`,
+    },
+    robots: isArchive
+      ? { index: false, follow: true }
+      : { index: true, follow: true },
     openGraph: {
-      title: `${issue.title} | いるまオープン議会`,
+      title: `${seoTitle} | いるまオープン議会`,
       description,
       type: 'article',
       images: [{ url: imageUrl, width: 1200, height: 630 }],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${issue.title} | いるまオープン議会`,
+      title: `${seoTitle} | いるまオープン議会`,
       description,
       images: [imageUrl],
     },
@@ -107,10 +116,13 @@ export default async function IssueDetailPage({ params }: { params: Promise<{ id
       </div>
 
       {/* Anchor Navigation */}
-      {headings.length > 0 && <AnchorNav headings={headings} />}
+      {headings.length > 0 && <AnchorNav headings={headings} articleId={resolvedParams.id} />}
 
       {/* Content Area */}
-      <div className="p-5 prose prose-slate prose-blockquote:not-italic prose-blockquote:font-normal max-w-none text-gray-800 text-base leading-relaxed space-y-6 break-words">
+      <div
+        data-article-content="true"
+        className="p-5 prose prose-slate prose-blockquote:not-italic prose-blockquote:font-normal max-w-none text-gray-800 text-base leading-relaxed space-y-6 break-words"
+      >
         <MarkdownRenderer content={contentStr} />
       </div>
       
@@ -118,6 +130,9 @@ export default async function IssueDetailPage({ params }: { params: Promise<{ id
         <ArticleReaction articleId={resolvedParams.id} />
         <TallyFeedback title={issue.title} />
       </div>
+
+      {/* GA4 スクロール深度・リンククリック計測 */}
+      <ArticleAnalyticsTracker articleId={resolvedParams.id} articleTitle={issue.title} />
     </main>
   );
 }

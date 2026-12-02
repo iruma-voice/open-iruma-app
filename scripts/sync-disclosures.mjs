@@ -9,7 +9,7 @@ const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PU
 const supabase = (supabaseUrl && supabaseKey) ? createClient(supabaseUrl, supabaseKey) : null;
 const BUCKET_NAME = 'disclosure-documents';
 
-const inputDir = 'd:\\open-iruma\\開示請求\\まとめ資料';
+const inputDir = 'd:\\open-iruma\\disclosures\\まとめ資料';
 const outputJsonPath = path.join(process.cwd(), 'data', 'disclosure_data.json');
 
 // Ensure data dir exists
@@ -170,7 +170,7 @@ async function main() {
                 if (fileMatch) {
                     let relPath = fileMatch[2].replace('file:///d:/X運用/開示請求/公開用/', '');
                     relPath = decodeURIComponent(relPath);
-                    const localPath = path.join('d:\\open-iruma\\開示請求\\公開用', relPath);
+                    const localPath = path.join('d:\\open-iruma\\disclosures\\公開用', relPath);
                     
                     if (fs.existsSync(localPath)) {
                         const stats = fs.statSync(localPath);
