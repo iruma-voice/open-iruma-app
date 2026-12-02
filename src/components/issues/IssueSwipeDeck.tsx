@@ -87,7 +87,7 @@ export default function IssueSwipeDeck({
 
   if (!slides || slides.length === 0) return null;
 
-  // 各カード要素の offsetLeft を基準に現在位置を正確に判定する（Peek 幅対応）
+  // 各カードの中央座標を基準に現在位置を正確に判定する（中央スナップ対応）
   const handleScroll = () => {
     const el = scrollContainerRef.current;
     if (!el) return;
@@ -105,14 +105,14 @@ export default function IssueSwipeDeck({
       return;
     }
 
-    const baseOffset = cardRefs.current[0]?.offsetLeft ?? 20;
-    const currentLeft = el.scrollLeft + baseOffset;
+    const containerCenter = el.scrollLeft + el.clientWidth / 2;
     let closestIdx = 0;
     let minDiff = Number.POSITIVE_INFINITY;
 
     cardRefs.current.forEach((card, idx) => {
       if (!card) return;
-      const diff = Math.abs(card.offsetLeft - currentLeft);
+      const cardCenter = card.offsetLeft + card.offsetWidth / 2;
+      const diff = Math.abs(cardCenter - containerCenter);
       if (diff < minDiff) {
         minDiff = diff;
         closestIdx = idx;
@@ -133,8 +133,9 @@ export default function IssueSwipeDeck({
 
     if (hasVisualSlides) {
       const targetCard = cardRefs.current[clamped];
-      const baseOffset = cardRefs.current[0]?.offsetLeft ?? 20;
-      const destLeft = targetCard ? Math.max(0, targetCard.offsetLeft - baseOffset) : 0;
+      const destLeft = targetCard
+        ? Math.max(0, targetCard.offsetLeft - (el.clientWidth - targetCard.offsetWidth) / 2)
+        : 0;
       el.scrollTo({ left: destLeft, behavior: 'smooth' });
     } else {
       el.scrollTo({ left: clamped * el.clientWidth, behavior: 'smooth' });
@@ -195,13 +196,13 @@ export default function IssueSwipeDeck({
           </div>
         </div>
 
-        {/* 右端チラ見せ（Peek）横スクロールトラック */}
+        {/* 左右チラ見せ＆中央スナップ 横スクロールトラック */}
         <div
           ref={scrollContainerRef}
           onScroll={handleScroll}
           onTouchStart={markUserInteracted}
           onPointerDown={markUserInteracted}
-          className="flex overflow-x-auto snap-x snap-mandatory scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden -mx-5 pl-5 pr-12 gap-3"
+          className="flex overflow-x-auto snap-x snap-mandatory scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden -mx-5 px-[7%] gap-3"
         >
           {slides.map((slide, idx) => {
             const isLast = idx === slides.length - 1;
@@ -212,7 +213,7 @@ export default function IssueSwipeDeck({
                 ref={(el) => {
                   cardRefs.current[idx] = el;
                 }}
-                className="snap-start shrink-0 w-[86%] rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden flex flex-col h-[396px]"
+                className="snap-center shrink-0 w-[86%] rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden flex flex-col h-[396px]"
               >
                 <IssueSlideVisual
                   slide={slide}
