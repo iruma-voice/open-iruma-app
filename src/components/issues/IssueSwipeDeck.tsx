@@ -9,6 +9,7 @@ import {
   SingleDocPreview,
 } from '../DocumentViewerKit';
 import { sendGtagEvent } from '../../lib/analytics';
+import IssueSlideVisual from './IssueSlideVisual';
 
 interface IssueSwipeDeckProps {
   articleId: string;
@@ -18,7 +19,7 @@ interface IssueSwipeDeckProps {
 
 /**
  * HTML カード型の横スワイプ紙芝居コンポーネント。
- * SEO・文字サイズ追従・実物公文書拡大表示に対応する。
+ * ビジュアル（イラスト・実物公文書）付きの場合はスマホ 1 画面完結＋右端チラ見せカルーセルで描画する。
  */
 export default function IssueSwipeDeck({
   articleId,
@@ -26,10 +27,14 @@ export default function IssueSwipeDeck({
   onSwitchToDetail,
 }: IssueSwipeDeckProps) {
   const scrollContainerRef = useRef<HTMLDivElement | null>(null);
+  const cardRefs = useRef<(HTMLElement | null)[]>([]);
   const sentStepsRef = useRef<Set<number>>(new Set());
+  const userInteractedRef = useRef(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
   const [lightbox, setLightbox] = useState<LightboxState | null>(null);
+
+  const hasVisualSlides = slides.some((s) => Boolean(s.visual));
 
   // 閲覧済みスライドを GA4 へ重複なく送信する
   const trackCardView = useCallback(
@@ -48,35 +53,93 @@ export default function IssueSwipeDeck({
 
   useEffect(() => {
     sentStepsRef.current = new Set();
+    userInteractedRef.current = false;
     setActiveIndex(0);
     if (slides.length > 0) {
       trackCardView(0);
     }
   }, [articleId, slides.length, trackCardView]);
 
+  // ビジュアルカルーセルの初回ナッジ（横スワイプ可能を 1 回だけ軽く示す）
+  useEffect(() => {
+    if (!hasVisualSlides || slides.length <= 1) return;
+    const el = scrollContainerRef.current;
+    if (!el) return;
+
+    let resetTimer: number | undefined;
+    const nudgeTimer = window.setTimeout(() => {
+      if (userInteractedRef.current || el.scrollLeft > 4) return;
+      el.scrollTo({ left: 26, behavior: 'smooth' });
+      resetTimer = window.setTimeout(() => {
+        if (!userInteractedRef.current) {
+          el.scrollTo({ left: 0, behavior: 'smooth' });
+        }
+      }, 380);
+    }, 700);
+
+    return () => {
+      window.clearTimeout(nudgeTimer);
+      if (resetTimer !== undefined) {
+        window.clearTimeout(resetTimer);
+      }
+    };
+  }, [articleId, hasVisualSlides, slides.length]);
+
   if (!slides || slides.length === 0) return null;
 
+  // 各カード要素の offsetLeft を基準に現在位置を正確に判定する（Peek 幅対応）
   const handleScroll = () => {
     const el = scrollContainerRef.current;
-    if (!el || el.clientWidth <= 0) return;
-    const nextIdx = Math.min(
-      slides.length - 1,
-      Math.max(0, Math.round(el.scrollLeft / el.clientWidth))
-    );
-    if (nextIdx !== activeIndex) {
-      setActiveIndex(nextIdx);
-      trackCardView(nextIdx);
+    if (!el) return;
+
+    if (!hasVisualSlides) {
+      if (el.clientWidth <= 0) return;
+      const nextIdx = Math.min(
+        slides.length - 1,
+        Math.max(0, Math.round(el.scrollLeft / el.clientWidth))
+      );
+      if (nextIdx !== activeIndex) {
+        setActiveIndex(nextIdx);
+        trackCardView(nextIdx);
+      }
+      return;
+    }
+
+    const baseOffset = cardRefs.current[0]?.offsetLeft ?? 20;
+    const currentLeft = el.scrollLeft + baseOffset;
+    let closestIdx = 0;
+    let minDiff = Number.POSITIVE_INFINITY;
+
+    cardRefs.current.forEach((card, idx) => {
+      if (!card) return;
+      const diff = Math.abs(card.offsetLeft - currentLeft);
+      if (diff < minDiff) {
+        minDiff = diff;
+        closestIdx = idx;
+      }
+    });
+
+    if (closestIdx !== activeIndex) {
+      setActiveIndex(closestIdx);
+      trackCardView(closestIdx);
     }
   };
 
   const scrollToSlide = (targetIdx: number) => {
+    userInteractedRef.current = true;
     const el = scrollContainerRef.current;
     if (!el) return;
     const clamped = Math.min(slides.length - 1, Math.max(0, targetIdx));
-    el.scrollTo({
-      left: clamped * el.clientWidth,
-      behavior: 'smooth',
-    });
+
+    if (hasVisualSlides) {
+      const targetCard = cardRefs.current[clamped];
+      const baseOffset = cardRefs.current[0]?.offsetLeft ?? 20;
+      const destLeft = targetCard ? Math.max(0, targetCard.offsetLeft - baseOffset) : 0;
+      el.scrollTo({ left: destLeft, behavior: 'smooth' });
+    } else {
+      el.scrollTo({ left: clamped * el.clientWidth, behavior: 'smooth' });
+    }
+
     setActiveIndex(clamped);
     trackCardView(clamped);
   };
@@ -85,6 +148,176 @@ export default function IssueSwipeDeck({
     setFailedImages((prev) => ({ ...prev, [src]: true }));
   };
 
+  const markUserInteracted = () => {
+    userInteractedRef.current = true;
+  };
+
+  // --- ビジュアル付き紙芝居（スマホ1画面完結・Peekカルーセル） ---
+  if (hasVisualSlides) {
+    return (
+      <section className="space-y-2.5" aria-label="スワイプ紙芝居">
+        {/* ストーリー型プログレスバー */}
+        <div className="flex items-center gap-1 px-0.5" aria-hidden="true">
+          {slides.map((slide, idx) => (
+            <button
+              key={slide.step}
+              type="button"
+              onClick={() => scrollToSlide(idx)}
+              className="flex-1 py-1 group"
+              aria-label={`${idx + 1}枚目`}
+            >
+              <div
+                className={`h-1 w-full rounded-full transition-colors duration-300 ${
+                  idx === activeIndex
+                    ? 'bg-[#2E7D5B]'
+                    : idx < activeIndex
+                      ? 'bg-[#2E7D5B]/45'
+                      : 'bg-slate-200 group-hover:bg-slate-300'
+                }`}
+              />
+            </button>
+          ))}
+        </div>
+
+        {/* ヘッダー行 */}
+        <div className="flex items-center justify-between px-0.5">
+          <div className="flex items-center gap-1.5 text-xs font-extrabold text-slate-800">
+            <Layers className="w-4 h-4 text-[#2E7D5B]" />
+            <span>紙芝居で全体像（全 {slides.length} 枚）</span>
+          </div>
+          <div className="flex items-center gap-1.5">
+            <span className="text-[10.5px] font-bold text-[#236247]">
+              横にスワイプ →
+            </span>
+            <span className="text-[11px] font-mono font-black text-slate-600 bg-slate-100 px-2 py-0.5 rounded-full">
+              {activeIndex + 1}/{slides.length}
+            </span>
+          </div>
+        </div>
+
+        {/* 右端チラ見せ（Peek）横スクロールトラック */}
+        <div
+          ref={scrollContainerRef}
+          onScroll={handleScroll}
+          onTouchStart={markUserInteracted}
+          onPointerDown={markUserInteracted}
+          className="flex overflow-x-auto snap-x snap-mandatory scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden -mx-5 pl-5 pr-12 gap-3"
+        >
+          {slides.map((slide, idx) => {
+            const isLast = idx === slides.length - 1;
+            const summaryText = slide.summary || slide.points[0] || '';
+            return (
+              <article
+                key={slide.step}
+                ref={(el) => {
+                  cardRefs.current[idx] = el;
+                }}
+                className="snap-start shrink-0 w-[86%] rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden flex flex-col h-[396px]"
+              >
+                <IssueSlideVisual
+                  slide={slide}
+                  isActive={idx === activeIndex}
+                  onOpenLightbox={
+                    slide.doc
+                      ? () =>
+                          setLightbox({
+                            docs: [slide.doc!],
+                            index: 0,
+                          })
+                      : undefined
+                  }
+                />
+
+                {/* 下半分：短文テキスト帯 */}
+                <div className="p-3.5 flex-1 flex flex-col justify-between bg-white min-h-0">
+                  <div className="space-y-1.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[10px] font-mono font-bold text-slate-400">
+                        STEP {slide.step}/{slides.length}
+                      </span>
+                    </div>
+                    <h3 className="text-[15.5px] font-black text-slate-900 leading-snug line-clamp-2">
+                      {slide.headline}
+                    </h3>
+                    <p className="text-[12.5px] text-slate-700 leading-relaxed line-clamp-3">
+                      {summaryText}
+                    </p>
+                  </div>
+
+                  <div className="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+                    <span className="text-[10px] text-slate-500 font-medium truncate">
+                      出典：{slide.sourceLabel}
+                    </span>
+                    {isLast && (
+                      <button
+                        type="button"
+                        onClick={onSwitchToDetail}
+                        className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-900 hover:bg-slate-800 text-white text-[10.5px] font-extrabold transition-colors"
+                      >
+                        <FileText className="w-3 h-3" />
+                        <span>くわしく読む</span>
+                      </button>
+                    )}
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+
+        {/* コンパクト下部操作バー */}
+        <div className="flex items-center justify-between gap-2 px-0.5 pt-0.5">
+          <button
+            type="button"
+            onClick={() => scrollToSlide(activeIndex - 1)}
+            disabled={activeIndex === 0}
+            aria-label="前のカード"
+            className="inline-flex items-center gap-0.5 px-2.5 py-1 rounded-full border border-slate-200 bg-white text-[11px] font-bold text-slate-700 disabled:opacity-35 hover:bg-slate-50 transition-colors"
+          >
+            <ChevronLeft className="w-3.5 h-3.5" />
+            <span>前へ</span>
+          </button>
+
+          <div className="flex items-center gap-1.5" role="tablist" aria-label="スライド位置">
+            {slides.map((slide, idx) => (
+              <button
+                key={slide.step}
+                type="button"
+                onClick={() => scrollToSlide(idx)}
+                aria-label={`${idx + 1}枚目へ移動`}
+                className={`h-1.5 rounded-full transition-all ${
+                  idx === activeIndex
+                    ? 'w-4 bg-[#2E7D5B]'
+                    : 'w-1.5 bg-slate-300 hover:bg-slate-400'
+                }`}
+              />
+            ))}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => scrollToSlide(activeIndex + 1)}
+            disabled={activeIndex === slides.length - 1}
+            aria-label="次のカード"
+            className="inline-flex items-center gap-0.5 px-2.5 py-1 rounded-full border border-slate-200 bg-white text-[11px] font-bold text-slate-700 disabled:opacity-35 hover:bg-slate-50 transition-colors"
+          >
+            <span>次へ</span>
+            <ChevronRight className="w-3.5 h-3.5" />
+          </button>
+        </div>
+
+        <DocumentLightboxModal
+          lightbox={lightbox}
+          onChangeIndex={(newIndex) =>
+            setLightbox((prev) => (prev ? { ...prev, index: newIndex } : null))
+          }
+          onClose={() => setLightbox(null)}
+        />
+      </section>
+    );
+  }
+
+  // --- フォールバック：従来のテキスト中心カード（水道料金改定等の未ビジュアル化記事用） ---
   return (
     <section className="space-y-3" aria-label="スワイプ紙芝居">
       <div className="flex items-center justify-between px-1">
@@ -97,7 +330,6 @@ export default function IssueSwipeDeck({
         </span>
       </div>
 
-      {/* 横スワイプカードトラック */}
       <div
         ref={scrollContainerRef}
         onScroll={handleScroll}
@@ -174,7 +406,6 @@ export default function IssueSwipeDeck({
         })}
       </div>
 
-      {/* ドットインジケータと前後ボタン */}
       <div className="flex items-center justify-between gap-2 px-1">
         <button
           type="button"

@@ -107,7 +107,14 @@ export default function IssueReadingView({
       </div>
 
       {/* Layer 1 + Layer 2：かんたんモード */}
-      <div className={mode === 'easy' ? 'block px-5 pt-5 pb-6 space-y-7' : 'hidden'}>
+      <div className={mode === 'easy' ? 'block px-5 pt-3.5 pb-6 space-y-6' : 'hidden'}>
+        {/* HTML スワイプ紙芝居（最上部配置） */}
+        <IssueSwipeDeck
+          articleId={articleId}
+          slides={easyView.slides}
+          onSwitchToDetail={() => switchMode('detail')}
+        />
+
         {/* Smart Brevity 3点サマリー */}
         <section
           className="rounded-2xl border border-slate-200 bg-slate-50/80 p-4 space-y-3"
@@ -137,13 +144,6 @@ export default function IssueReadingView({
             </div>
           </div>
         </section>
-
-        {/* HTML スワイプ紙芝居 */}
-        <IssueSwipeDeck
-          articleId={articleId}
-          slides={easyView.slides}
-          onSwitchToDetail={() => switchMode('detail')}
-        />
 
         {/* ショート動画軽量カード（設定されている記事のみ） */}
         {easyView.video && easyView.video.src && (

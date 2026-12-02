@@ -23,11 +23,36 @@ export interface EasyViewKeyNumber {
   tone?: 'rose' | 'amber' | 'slate' | 'emerald';
 }
 
+export type SlideMotionType =
+  | 'map_stamps'
+  | 'timeline_shrink'
+  | 'doc_highlight'
+  | 'quota_drop'
+  | 'donut_43'
+  | 'cost_bars';
+
+export interface SlideHighlightRect {
+  topPct: number;
+  leftPct: number;
+  widthPct: number;
+  heightPct: number;
+}
+
+export interface EasyViewSlideVisual {
+  image: string;
+  alt: string;
+  motionType?: SlideMotionType;
+  badgeText?: string;
+  highlightRects?: SlideHighlightRect[];
+}
+
 export interface EasyViewSlide {
   step: number;
   tag: string;
   headline: string;
+  summary?: string;
   points: string[];
+  visual?: EasyViewSlideVisual;
   doc?: DocItem;
   sourceLabel: string;
 }
