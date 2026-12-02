@@ -201,6 +201,43 @@ function syncArticles() {
     });
   }
 
+  // サイドカー easy_view JSON を解決し、記事 ID 一致と鮮度を検証する
+  function loadEasyView(filePath, basename, articleId, articleUpdated) {
+    const dir = path.dirname(filePath);
+    const specificPath = path.join(dir, `${basename}_easy.json`);
+    const sharedPath = path.join(dir, 'easy_view.json');
+
+    let targetPath = null;
+    let requireMatchingId = false;
+
+    if (fs.existsSync(specificPath)) {
+      targetPath = specificPath;
+    } else if (fs.existsSync(sharedPath)) {
+      targetPath = sharedPath;
+      requireMatchingId = true;
+    }
+
+    if (!targetPath) return null;
+
+    try {
+      const parsed = JSON.parse(fs.readFileSync(targetPath, 'utf-8'));
+      if (requireMatchingId && parsed.articleId !== articleId) {
+        return null;
+      }
+      if (parsed.articleId && parsed.articleId !== articleId) {
+        console.warn(`[WARN] ${path.basename(targetPath)} の articleId (${parsed.articleId}) が記事 ID (${articleId}) と一致しません。スキップします。`);
+        return null;
+      }
+      if (articleUpdated && parsed.sourceUpdated && String(articleUpdated) > String(parsed.sourceUpdated)) {
+        console.warn(`[WARN] ${basename}: easy_view (${parsed.sourceUpdated}) が本編更新日 (${articleUpdated}) より古いため、内容更新を確認してください。`);
+      }
+      return parsed;
+    } catch (err) {
+      console.error(`[ERROR] ${targetPath} の JSON パースに失敗しました:`, err);
+      return null;
+    }
+  }
+
   let updatedCount = 0;
   let addedCount = 0;
 
@@ -208,7 +245,9 @@ function syncArticles() {
   const finalIssuesData = [];
 
   for (const fileObj of processedFiles) {
-    const { filePath, id, data, content, existingIndex } = fileObj;
+    const { filePath, basename, id, data, content, existingIndex } = fileObj;
+    const articleUpdated = typeof data.updated === 'string' ? data.updated : '';
+    const easyView = loadEasyView(filePath, basename, id, articleUpdated);
 
     // 1. Process standard Markdown Images: ![alt](path)
     let processedContent = content.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (match, alt, imgPath) => {
@@ -276,12 +315,13 @@ function syncArticles() {
       title: data.title,
       date: data.date || '',
       // 更新日・SEO用メタデータを任意フィールドとして引き継ぐ（空キーは配列になるため文字列型を確認）
-      updated: typeof data.updated === 'string' ? data.updated : '',
+      updated: articleUpdated,
       seo_title: typeof data.seo_title === 'string' ? data.seo_title : '',
       seo_description: typeof data.seo_description === 'string' ? data.seo_description : '',
       tags: Array.isArray(data.tags) ? data.tags : (data.tags ? [data.tags] : []),
       status: data.status || 'draft',
-      content: processedContent
+      content: processedContent,
+      easyView: easyView
     };
 
     // Replace or push based on JSON array tracking

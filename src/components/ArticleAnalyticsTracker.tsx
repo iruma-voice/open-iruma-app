@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { sendGtagEvent } from '../lib/analytics';
 
 interface ArticleAnalyticsTrackerProps {
   articleId: string;
@@ -8,17 +9,6 @@ interface ArticleAnalyticsTrackerProps {
 }
 
 const SCROLL_THRESHOLDS = [25, 50, 75, 90] as const;
-
-/**
- * window.gtag が利用可能な場合に GA4 カスタムイベントを送信する。
- */
-function sendGtagEvent(eventName: string, params: Record<string, string | number>) {
-  if (typeof window === 'undefined') return;
-  const gtagFn = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag;
-  if (typeof gtagFn === 'function') {
-    gtagFn('event', eventName, params);
-  }
-}
 
 /**
  * 記事詳細ページのスクロール深度・外部議事録リンク・関連課題リンクのクリックを GA4 へ送信する。

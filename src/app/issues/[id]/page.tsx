@@ -13,6 +13,8 @@ import { extractDescription, isArchiveIssue } from '../../../lib/metadata';
 import ArticleReaction from '../../../components/ArticleReaction';
 import TallyFeedback from '../../../components/TallyFeedback';
 import ArticleAnalyticsTracker from '../../../components/ArticleAnalyticsTracker';
+import IssueReadingView from '../../../components/issues/IssueReadingView';
+import type { EasyViewData } from '../../../types/issue-easy-view';
 
 export async function generateStaticParams() {
   const dataPath = path.join(process.cwd(), 'src/data/issues_data.json');
@@ -98,6 +100,28 @@ export default async function IssueDetailPage({ params }: { params: Promise<{ id
     headings.push({ id, label, rawText });
   }
 
+  const easyView = (issue.easyView || null) as EasyViewData | null;
+
+  // 詳細本文ブロックの共通描画（通常表示・タブ切替表示兼用）
+  const renderDetailBlock = (isTabbed: boolean) => (
+    <>
+      {headings.length > 0 && (
+        <AnchorNav
+          headings={headings}
+          articleId={resolvedParams.id}
+          stickyTopClass={isTabbed ? 'top-[108px]' : 'top-[60px]'}
+          scrollOffset={isTabbed ? 175 : 130}
+        />
+      )}
+      <div
+        data-article-content="true"
+        className="p-5 prose prose-slate prose-blockquote:not-italic prose-blockquote:font-normal max-w-none text-gray-800 text-base leading-relaxed space-y-6 break-words"
+      >
+        <MarkdownRenderer content={contentStr} />
+      </div>
+    </>
+  );
+
   return (
     <main className="min-h-screen bg-white pb-[160px]">
       {/* Header */}
@@ -115,16 +139,17 @@ export default async function IssueDetailPage({ params }: { params: Promise<{ id
         </div>
       </div>
 
-      {/* Anchor Navigation */}
-      {headings.length > 0 && <AnchorNav headings={headings} articleId={resolvedParams.id} />}
-
-      {/* Content Area */}
-      <div
-        data-article-content="true"
-        className="p-5 prose prose-slate prose-blockquote:not-italic prose-blockquote:font-normal max-w-none text-gray-800 text-base leading-relaxed space-y-6 break-words"
-      >
-        <MarkdownRenderer content={contentStr} />
-      </div>
+      {/* コンテンツエリア（easyView ありは 3層切替、なしは従来表示） */}
+      {easyView ? (
+        <IssueReadingView
+          articleId={resolvedParams.id}
+          charCount={contentStr.length}
+          easyView={easyView}
+          detailContent={renderDetailBlock(true)}
+        />
+      ) : (
+        renderDetailBlock(false)
+      )}
       
       <div className="px-5 pb-8">
         <ArticleReaction articleId={resolvedParams.id} />
