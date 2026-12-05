@@ -2,7 +2,11 @@
 
 import { motion } from 'framer-motion';
 import { ZoomIn } from 'lucide-react';
-import type { EasyViewSlide } from '../../types/issue-easy-view';
+import type {
+  EasyViewSlide,
+  SlideBadgeItem,
+  SlideBadgeTone,
+} from '../../types/issue-easy-view';
 
 interface IssueSlideVisualProps {
   slide: EasyViewSlide;
@@ -10,15 +14,67 @@ interface IssueSlideVisualProps {
   onOpenLightbox?: () => void;
 }
 
-const MAP_STAMPS = [
-  { label: '二本木', delay: 0.1 },
-  { label: '高倉', delay: 0.25 },
-  { label: '久保稲荷', delay: 0.4 },
-  { label: '藤の台', delay: 0.55 },
-] as const;
+// Tailwind JIT パージ対策のため色クラスは静的マップで解決する
+const PILL_TONE_CLASS: Record<SlideBadgeTone, string> = {
+  rose: 'bg-rose-600 text-white',
+  amber: 'bg-amber-600 text-white',
+  navy: 'bg-[#1E3A5F]/95 text-white',
+  emerald: 'bg-[#2E7D5B] text-white',
+  slate: 'bg-white/95 border border-slate-300 text-slate-800',
+};
+
+const OUTLINE_TONE_CLASS: Record<SlideBadgeTone, string> = {
+  rose: 'border-rose-600 bg-white/95 text-rose-700',
+  amber: 'border-amber-600 bg-white/95 text-amber-800',
+  navy: 'border-[#1E3A5F] bg-white/95 text-[#1E3A5F]',
+  emerald: 'border-[#2E7D5B] bg-white/95 text-[#2E7D5B]',
+  slate: 'border-slate-400 bg-white/95 text-slate-800',
+};
+
+const TEXT_TONE_CLASS: Record<SlideBadgeTone, string> = {
+  rose: 'text-rose-700',
+  amber: 'text-amber-700',
+  navy: 'text-[#1E3A5F]',
+  emerald: 'text-[#2E7D5B]',
+  slate: 'text-slate-800',
+};
+
+const BAR_BG_CLASS: Record<'rose' | 'emerald' | 'navy' | 'amber', string> = {
+  rose: 'bg-rose-600',
+  emerald: 'bg-[#2E7D5B]',
+  navy: 'bg-[#1E3A5F]',
+  amber: 'bg-amber-600',
+};
+
+const NOTE_BOX_CLASS: Record<SlideBadgeTone, string> = {
+  amber: 'border-amber-300 text-amber-900',
+  rose: 'border-rose-300 text-rose-900',
+  navy: 'border-slate-300 text-[#1E3A5F]',
+  emerald: 'border-emerald-300 text-emerald-900',
+  slate: 'border-slate-300 text-slate-800',
+};
+
+const DONUT_HEX: Record<'rose' | 'emerald' | 'navy' | 'amber', string> = {
+  rose: '#DC2626',
+  emerald: '#2E7D5B',
+  navy: '#1E3A5F',
+  amber: '#D97706',
+};
+
+function renderBadgeClass(badge: SlideBadgeItem): string {
+  const tone: SlideBadgeTone = badge.tone ?? 'navy';
+  if (badge.style === 'stamp') {
+    return `mt-6 px-2.5 py-1 rounded border-2 font-black shadow-sm ${OUTLINE_TONE_CLASS[tone]}`;
+  }
+  if (badge.style === 'outline') {
+    return `mt-5 px-2.5 py-1 rounded-lg border-2 font-black shadow-sm ${OUTLINE_TONE_CLASS[tone]}`;
+  }
+  const topOffset = tone === 'slate' ? 'mt-5 ' : '';
+  return `${topOffset}px-2.5 py-0.5 rounded-full font-extrabold shadow-xs ${PILL_TONE_CLASS[tone]}`;
+}
 
 /**
- * 紙芝居カード上半分のビジュアル舞台（イラスト・実物公文書＋モーション注釈）。
+ * 紙芝居カード上半分のビジュアル舞台（汎用データ駆動・6 モーション型対応）。
  */
 export default function IssueSlideVisual({
   slide,
@@ -29,14 +85,18 @@ export default function IssueSlideVisual({
   if (!visual) return null;
 
   const animKey = isActive ? 'active' : 'idle';
-  const motionType = visual.motionType;
+  const motionData = visual.motion;
+  const stageStyle = visual.stageStyle ?? 'illustration';
 
   return (
     <div className="relative w-full h-[208px] shrink-0 overflow-hidden bg-[#F6F2E9] border-b border-slate-200 select-none">
-      {/* 公文書クロップの場合は元アスペクト比（890:495）一致ラッパーで座標ズレを防止 */}
-      {motionType === 'doc_highlight' ? (
+      {/* 公文書ハイライト型は元アスペクト比一致ラッパーでマーカー座標ズレを防止 */}
+      {motionData?.type === 'doc_highlight' ? (
         <div className="w-full h-full flex items-center justify-center p-2 bg-[#EFE9DB]">
-          <div className="relative w-full max-w-full max-h-full aspect-[890/495] bg-white border border-slate-300 shadow-sm rounded-sm overflow-hidden">
+          <div
+            style={{ aspectRatio: motionData.aspectRatio || '890 / 495' }}
+            className="relative w-full max-w-full max-h-full bg-white border border-slate-300 shadow-sm rounded-sm overflow-hidden"
+          >
             <img
               src={visual.image}
               alt={visual.alt}
@@ -44,7 +104,7 @@ export default function IssueSlideVisual({
               loading="eager"
             />
             {isActive &&
-              visual.highlightRects?.map((rect, idx) => (
+              motionData.highlightRects.map((rect, idx) => (
                 <motion.div
                   key={`${animKey}-${idx}`}
                   initial={{ scaleX: 0 }}
@@ -64,11 +124,13 @@ export default function IssueSlideVisual({
                 />
               ))}
           </div>
-          <span className="absolute bottom-1.5 left-2.5 px-2 py-0.5 rounded bg-slate-900/80 text-white text-[10px] font-bold">
-            開示公文書 (208) 市長説明報告書
-          </span>
+          {motionData.caption && (
+            <span className="absolute bottom-1.5 left-2.5 px-2 py-0.5 rounded bg-slate-900/80 text-white text-[10px] font-bold pointer-events-none">
+              {motionData.caption}
+            </span>
+          )}
         </div>
-      ) : motionType === 'map_stamps' || motionType === 'water_causes' ? (
+      ) : stageStyle === 'document' ? (
         <div className="w-full h-full bg-white pt-1 pb-9 px-1 flex items-center justify-center">
           <img
             src={visual.image}
@@ -89,7 +151,7 @@ export default function IssueSlideVisual({
       )}
 
       {/* 左上のタグバッジ */}
-      <div className="absolute top-2 left-2.5 z-10 flex items-center gap-1.5">
+      <div className="absolute top-2 left-2.5 z-10 flex items-center gap-1.5 pointer-events-none">
         <span className="px-2.5 py-0.5 rounded-full text-[10.5px] font-extrabold bg-slate-900/85 text-white shadow-xs backdrop-blur-xs">
           {slide.tag}
         </span>
@@ -110,99 +172,202 @@ export default function IssueSlideVisual({
         </button>
       )}
 
-      {/* --- 各スライド固有のモーション注釈オーバーレイ --- */}
+      {/* --- 汎用 6 モーション注釈オーバーレイ（すべて easy_view.json 駆動） --- */}
 
-      {motionType === 'map_stamps' && isActive && (
+      {motionData?.type === 'bottom_stamps' && isActive && (
         <div
           key={animKey}
-          className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/45 to-transparent pt-6 pb-2 px-2.5 flex flex-col gap-1.5 pointer-events-none"
+          className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent pt-6 pb-2 px-2.5 flex flex-col gap-1.5 pointer-events-none"
         >
           <div className="flex flex-wrap gap-1">
-            {MAP_STAMPS.map((st) => (
+            {motionData.badges.map((badge, idx) => (
               <motion.span
-                key={st.label}
-                initial={{ opacity: 0, scale: 0.6, y: 6 }}
+                key={`${badge.text}-${idx}`}
+                initial={{ opacity: 0, scale: 0.65, y: 6 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
-                transition={{ type: 'spring', stiffness: 360, damping: 20, delay: st.delay }}
-                className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-rose-600 text-white text-[10.5px] font-black shadow-xs"
+                transition={{
+                  type: 'spring',
+                  stiffness: 360,
+                  damping: 20,
+                  delay: 0.1 + idx * 0.15,
+                }}
+                className={`inline-flex items-center px-2 py-0.5 rounded text-[10.5px] font-black shadow-xs ${
+                  PILL_TONE_CLASS[badge.tone ?? 'rose']
+                }`}
               >
-                <span>×</span>
-                <span>{st.label}</span>
+                {badge.text}
               </motion.span>
             ))}
           </div>
-          <motion.div
-            initial={{ opacity: 0, x: -10 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.35, delay: 0.65 }}
-            className="text-[11px] font-extrabold text-amber-200"
-          >
-            2029年3月末（令和10年度末）廃止予定
-          </motion.div>
+          {motionData.caption && (
+            <motion.div
+              initial={{ opacity: 0, x: -10 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.35, delay: 0.55 }}
+              className="text-[10.5px] font-extrabold text-amber-200"
+            >
+              {motionData.caption}
+            </motion.div>
+          )}
         </div>
       )}
 
-      {motionType === 'timeline_shrink' && isActive && (
+      {motionData?.type === 'shrink_bar' && isActive && (
         <div
           key={animKey}
           className="absolute inset-0 pointer-events-none flex flex-col justify-between p-2.5"
         >
-          <motion.div
-            initial={{ opacity: 0, scale: 1.35, rotate: -6 }}
-            animate={{ opacity: 1, scale: 1, rotate: -3 }}
-            transition={{ type: 'spring', stiffness: 320, damping: 18, delay: 0.45 }}
-            className="self-end mt-6 px-2.5 py-1 rounded border-2 border-rose-600 bg-white/95 text-rose-700 text-[10.5px] font-black shadow-sm"
-          >
-            市民説明会 0回で条例可決
-          </motion.div>
+          {motionData.topBadge ? (
+            <motion.div
+              initial={
+                motionData.topBadge.style === 'stamp'
+                  ? { opacity: 0, scale: 1.35, rotate: -6 }
+                  : { opacity: 0, y: -6 }
+              }
+              animate={
+                motionData.topBadge.style === 'stamp'
+                  ? { opacity: 1, scale: 1, rotate: -3 }
+                  : { opacity: 1, y: 0 }
+              }
+              transition={
+                motionData.topBadge.style === 'stamp'
+                  ? { type: 'spring', stiffness: 320, damping: 18, delay: 0.45 }
+                  : { duration: 0.35, delay: 0.2 }
+              }
+              className={`self-end text-[10.5px] ${renderBadgeClass(motionData.topBadge)}`}
+            >
+              {motionData.topBadge.text}
+            </motion.div>
+          ) : (
+            <div />
+          )}
 
           <div className="rounded-lg bg-white/95 border border-slate-300 px-2.5 py-1.5 shadow-sm space-y-1">
-            <div className="flex items-center justify-between text-[10px] font-bold text-slate-600">
-              <span>2019年計画：最長 2048年まで存続</span>
-              <span className="text-rose-700 font-black">→ 2029年廃止</span>
-            </div>
-            <div className="relative h-2.5 w-full rounded-full bg-emerald-100 overflow-hidden">
-              <div className="absolute inset-y-0 left-0 w-full bg-emerald-600/35 rounded-full" />
-              <motion.div
-                initial={{ width: '100%' }}
-                animate={{ width: '38%' }}
-                transition={{ duration: 0.85, delay: 0.15, ease: 'easeInOut' }}
-                className="absolute inset-y-0 left-0 bg-rose-600 rounded-full"
-              />
+            {motionData.topRow && (
+              <div className="flex items-center justify-between text-[10.5px] font-bold text-slate-700">
+                <span>{motionData.topRow.left}</span>
+                <span
+                  className={`font-black ${
+                    TEXT_TONE_CLASS[motionData.topRow.rightTone ?? 'emerald']
+                  }`}
+                >
+                  {motionData.topRow.right}
+                </span>
+              </div>
+            )}
+            <div className="space-y-0.5">
+              <div className="flex items-center justify-between text-[10px] font-bold text-slate-600">
+                <span>{motionData.barLabelLeft}</span>
+                <span
+                  className={`font-black ${
+                    TEXT_TONE_CLASS[motionData.barRightTone ?? 'rose']
+                  }`}
+                >
+                  {motionData.barLabelRight}
+                </span>
+              </div>
+              <div
+                className={`relative h-2.5 w-full rounded-full overflow-hidden ${
+                  motionData.trackTone === 'slate' ? 'bg-slate-200' : 'bg-emerald-100'
+                }`}
+              >
+                {motionData.trackTone !== 'slate' && (
+                  <div className="absolute inset-y-0 left-0 w-full bg-emerald-600/35 rounded-full" />
+                )}
+                <motion.div
+                  initial={{ width: `${motionData.fromPct}%` }}
+                  animate={{ width: `${motionData.toPct}%` }}
+                  transition={{ duration: 0.85, delay: 0.15, ease: 'easeInOut' }}
+                  className={`absolute inset-y-0 left-0 rounded-full ${
+                    BAR_BG_CLASS[motionData.barTone ?? 'rose']
+                  }`}
+                />
+              </div>
             </div>
           </div>
         </div>
       )}
 
-      {motionType === 'quota_drop' && isActive && (
+      {motionData?.type === 'callout_overlay' && isActive && (
         <div
           key={animKey}
           className="absolute inset-0 pointer-events-none flex flex-col justify-between p-2.5"
         >
-          <motion.div
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.35, delay: 0.2 }}
-            className="self-end px-2.5 py-0.5 rounded-full bg-[#1E3A5F] text-white text-[10.5px] font-extrabold shadow-xs"
-          >
-            活動実態：174団体・1,770人
-          </motion.div>
+          {motionData.topBadges && motionData.topBadges.length > 0 ? (
+            motionData.topBadges.length === 1 ? (
+              <motion.div
+                initial={{ opacity: 0, scale: 0.9, y: -6 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                transition={{ type: 'spring', stiffness: 320, damping: 20, delay: 0.2 }}
+                className={`self-end text-[10.5px] ${renderBadgeClass(motionData.topBadges[0])}`}
+              >
+                {motionData.topBadges[0].text}
+              </motion.div>
+            ) : (
+              <div className="self-end mt-5 flex flex-wrap justify-end gap-1 max-w-[88%]">
+                {motionData.topBadges.map((badge, idx) => (
+                  <motion.span
+                    key={`${badge.text}-${idx}`}
+                    initial={{ opacity: 0, scale: 0.8, y: -4 }}
+                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                    transition={{
+                      type: 'spring',
+                      stiffness: 340,
+                      damping: 20,
+                      delay: 0.15 + idx * 0.15,
+                    }}
+                    className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold shadow-xs ${
+                      PILL_TONE_CLASS[badge.tone ?? 'emerald']
+                    }`}
+                  >
+                    {badge.text}
+                  </motion.span>
+                ))}
+              </div>
+            )
+          ) : (
+            <div />
+          )}
 
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: 0.3 }}
-            className="rounded-lg bg-white/95 border border-slate-300 px-2.5 py-1.5 shadow-sm flex items-center justify-between text-[11px]"
-          >
-            <span className="font-extrabold text-slate-700">本館統合後の予約枠</span>
-            <span className="font-black text-rose-700">
-              月4→3回 ／ 3h→2h
-            </span>
-          </motion.div>
+          {motionData.bottomBar && (
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.35, delay: 0.35 }}
+              className={
+                motionData.bottomBar.style === 'pill'
+                  ? `self-start px-2.5 py-1 rounded-lg text-[10.5px] font-extrabold shadow-xs ${
+                      PILL_TONE_CLASS[motionData.bottomBar.tone ?? 'navy']
+                    }`
+                  : motionData.bottomBar.style === 'note'
+                    ? `rounded-lg bg-white/95 border px-2.5 py-1 shadow-sm text-[10.5px] font-extrabold ${
+                        NOTE_BOX_CLASS[motionData.bottomBar.tone ?? 'amber']
+                      }`
+                    : 'rounded-lg bg-white/95 border border-slate-300 px-2.5 py-1.5 shadow-sm flex items-center justify-between gap-2 text-[10.5px]'
+              }
+            >
+              {motionData.bottomBar.style === 'split' ? (
+                <>
+                  <span className="font-extrabold text-slate-700">
+                    {motionData.bottomBar.left}
+                  </span>
+                  <span
+                    className={`font-black ${
+                      TEXT_TONE_CLASS[motionData.bottomBar.rightTone ?? 'rose']
+                    }`}
+                  >
+                    {motionData.bottomBar.right}
+                  </span>
+                </>
+              ) : (
+                <span>{motionData.bottomBar.text}</span>
+              )}
+            </motion.div>
+          )}
         </div>
       )}
 
-      {motionType === 'donut_43' && isActive && (
+      {motionData?.type === 'metric_donut' && isActive && (
         <div
           key={animKey}
           className="absolute inset-0 pointer-events-none flex flex-col justify-between p-2.5"
@@ -222,221 +387,66 @@ export default function IssueSlideVisual({
                 cy="21"
                 r="16"
                 fill="none"
-                stroke="#DC2626"
+                stroke={DONUT_HEX[motionData.tone ?? 'rose']}
                 strokeWidth="5"
                 strokeLinecap="round"
                 strokeDasharray="100.5"
                 initial={{ strokeDashoffset: 100.5 }}
-                animate={{ strokeDashoffset: 100.5 * (1 - 0.43) }}
+                animate={{
+                  strokeDashoffset:
+                    100.5 * (1 - Math.min(100, Math.max(0, motionData.percent)) / 100),
+                }}
                 transition={{ duration: 0.85, delay: 0.2, ease: 'easeOut' }}
               />
             </svg>
             <div className="leading-tight">
-              <div className="text-sm font-black text-rose-700">43.0%</div>
-              <div className="text-[9.5px] font-bold text-slate-600">自ら運転しない層</div>
+              <div
+                className={`text-sm font-black ${
+                  TEXT_TONE_CLASS[motionData.tone ?? 'rose']
+                }`}
+              >
+                {motionData.valueText}
+              </div>
+              <div className="text-[9.5px] font-bold text-slate-600">{motionData.label}</div>
             </div>
           </div>
 
-          <motion.div
-            initial={{ opacity: 0, x: -10 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.4, delay: 0.45 }}
-            className="self-start px-2.5 py-1 rounded-lg bg-[#1E3A5F]/95 text-white text-[10.5px] font-extrabold shadow-xs"
-          >
-            高倉分館：2019年台風19号で70名避難
-          </motion.div>
+          {motionData.bottomPill && (
+            <motion.div
+              initial={{ opacity: 0, x: -10 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.4, delay: 0.45 }}
+              className={`self-start px-2.5 py-1 rounded-lg text-[10.5px] font-extrabold shadow-xs ${
+                PILL_TONE_CLASS[motionData.bottomPill.tone ?? 'navy']
+              }`}
+            >
+              {motionData.bottomPill.text}
+            </motion.div>
+          )}
         </div>
       )}
 
-      {motionType === 'cost_bars' && isActive && (
+      {motionData?.type === 'compare_bars' && isActive && (
         <div
           key={animKey}
           className="absolute inset-x-2.5 bottom-2 pointer-events-none rounded-lg bg-white/95 border border-slate-300 px-2.5 py-2 shadow-sm space-y-1.5"
         >
-          <div className="space-y-0.5">
-            <div className="flex justify-between text-[10px] font-extrabold text-slate-700">
-              <span>公民館維持（40年試算）</span>
-              <span className="text-[#1E3A5F]">約 40億円</span>
-            </div>
-            <div className="h-2 w-full bg-slate-100 rounded-full overflow-hidden">
-              <motion.div
-                initial={{ width: 0 }}
-                animate={{ width: '92%' }}
-                transition={{ duration: 0.7, delay: 0.15 }}
-                className="h-full bg-[#1E3A5F] rounded-full"
-              />
-            </div>
-          </div>
-
-          <div className="space-y-0.5">
-            <div className="flex justify-between text-[10px] font-extrabold text-slate-700">
-              <span>分館委託後（年間4館計）</span>
-              <span className="text-[#2E7D5B]">年 約 6,097万円</span>
-            </div>
-            <div className="h-2 w-full bg-slate-100 rounded-full overflow-hidden">
-              <motion.div
-                initial={{ width: 0 }}
-                animate={{ width: '24%' }}
-                transition={{ duration: 0.7, delay: 0.35 }}
-                className="h-full bg-[#2E7D5B] rounded-full"
-              />
-            </div>
-          </div>
-        </div>
-      )}
-
-      {motionType === 'water_hike' && isActive && (
-        <div
-          key={animKey}
-          className="absolute inset-0 pointer-events-none flex flex-col justify-between p-2.5"
-        >
-          <motion.div
-            initial={{ opacity: 0, scale: 0.85, y: -6 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ type: 'spring', stiffness: 320, damping: 20, delay: 0.25 }}
-            className="self-end mt-5 px-2.5 py-1 rounded-lg border-2 border-rose-600 bg-white/95 text-rose-700 text-[10.5px] font-black shadow-sm"
-          >
-            27年ぶり改定：水道 +35% ／ 下水 +33%
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.35, delay: 0.4 }}
-            className="rounded-lg bg-white/95 border border-slate-300 px-2.5 py-1.5 shadow-sm flex items-center justify-between gap-2 text-[10.5px]"
-          >
-            <span className="font-extrabold text-slate-700">一般家庭標準（月20m³）</span>
-            <span className="font-black text-rose-700">月 +1,325円（年 +15,900円）</span>
-          </motion.div>
-        </div>
-      )}
-
-      {motionType === 'water_causes' && isActive && (
-        <div
-          key={animKey}
-          className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/50 to-transparent pt-6 pb-2 px-2.5 flex flex-col gap-1.5 pointer-events-none"
-        >
-          <div className="flex flex-wrap gap-1">
-            {[
-              { label: '県水 約21%増', cls: 'bg-rose-600 text-white', delay: 0.12 },
-              { label: '耐震化 261.6億円', cls: 'bg-amber-600 text-white', delay: 0.28 },
-              { label: '下水 ▲4,157万円', cls: 'bg-[#1E3A5F] text-white', delay: 0.44 },
-            ].map((item) => (
-              <motion.span
-                key={item.label}
-                initial={{ opacity: 0, scale: 0.7, y: 6 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                transition={{ type: 'spring', stiffness: 360, damping: 20, delay: item.delay }}
-                className={`inline-flex items-center px-2 py-0.5 rounded text-[10.5px] font-black shadow-xs ${item.cls}`}
-              >
-                {item.label}
-              </motion.span>
-            ))}
-          </div>
-          <motion.div
-            initial={{ opacity: 0, x: -10 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.35, delay: 0.58 }}
-            className="text-[10.5px] font-extrabold text-amber-200"
-          >
-            2026年4月県水値上げ＋10年更新＋R7下水赤字転落
-          </motion.div>
-        </div>
-      )}
-
-      {motionType === 'water_efforts' && isActive && (
-        <div
-          key={animKey}
-          className="absolute inset-0 pointer-events-none flex flex-col justify-between p-2.5"
-        >
-          <div className="self-end mt-5 flex flex-wrap justify-end gap-1 max-w-[88%]">
-            {[
-              { label: '✓ 職員 84→42人', delay: 0.15 },
-              { label: '✓ 電気代 ▲31%', delay: 0.3 },
-              { label: '✓ メーター 24年利用', delay: 0.45 },
-            ].map((item) => (
-              <motion.span
-                key={item.label}
-                initial={{ opacity: 0, scale: 0.8, y: -4 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                transition={{ type: 'spring', stiffness: 340, damping: 20, delay: item.delay }}
-                className="px-2 py-0.5 rounded-full bg-[#2E7D5B] text-white text-[10px] font-extrabold shadow-xs"
-              >
-                {item.label}
-              </motion.span>
-            ))}
-          </div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.35, delay: 0.55 }}
-            className="rounded-lg bg-white/95 border border-amber-300 px-2.5 py-1 shadow-sm text-[10.5px] font-extrabold text-amber-900"
-          >
-            ※ 累計削減額の円単位総額は一次資料に未記載
-          </motion.div>
-        </div>
-      )}
-
-      {motionType === 'water_negotiation' && isActive && (
-        <div
-          key={animKey}
-          className="absolute inset-0 pointer-events-none flex flex-col justify-between p-2.5"
-        >
-          <motion.div
-            initial={{ opacity: 0, y: -6 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.35, delay: 0.2 }}
-            className="self-end px-2.5 py-0.5 rounded-full bg-[#1E3A5F] text-white text-[10.5px] font-extrabold shadow-xs"
-          >
-            全55団体 連絡協議会で要望
-          </motion.div>
-
-          <div className="rounded-lg bg-white/95 border border-slate-300 px-2.5 py-1.5 shadow-sm space-y-1">
-            <div className="flex items-center justify-between text-[10.5px] font-bold text-slate-700">
-              <span>改定時期：R7.4 → R8.4</span>
-              <span className="text-[#2E7D5B] font-black">1年先送り獲得</span>
-            </div>
-            <div className="space-y-0.5">
-              <div className="flex items-center justify-between text-[10px] font-bold text-slate-600">
-                <span>県水単価の圧縮</span>
-                <span className="text-[#1E3A5F] font-black">76円 → 74.74円/m³ へ圧縮</span>
+          {motionData.bars.map((bar, idx) => (
+            <div key={`${bar.label}-${idx}`} className="space-y-0.5">
+              <div className="flex justify-between text-[10px] font-extrabold text-slate-700">
+                <span>{bar.label}</span>
+                <span className={TEXT_TONE_CLASS[bar.tone ?? 'navy']}>{bar.valueText}</span>
               </div>
-              <div className="relative h-2 w-full rounded-full bg-slate-200 overflow-hidden">
+              <div className="h-2 w-full bg-slate-100 rounded-full overflow-hidden">
                 <motion.div
-                  initial={{ width: '100%' }}
-                  animate={{ width: '82%' }}
-                  transition={{ duration: 0.85, delay: 0.2, ease: 'easeInOut' }}
-                  className="absolute inset-y-0 left-0 bg-[#2E7D5B] rounded-full"
+                  initial={{ width: 0 }}
+                  animate={{ width: `${bar.widthPct}%` }}
+                  transition={{ duration: 0.7, delay: 0.15 + idx * 0.2 }}
+                  className={`h-full rounded-full ${BAR_BG_CLASS[bar.tone ?? 'navy']}`}
                 />
               </div>
             </div>
-          </div>
-        </div>
-      )}
-
-      {motionType === 'water_future' && isActive && (
-        <div
-          key={animKey}
-          className="absolute inset-0 pointer-events-none flex flex-col justify-between p-2.5"
-        >
-          <motion.div
-            initial={{ opacity: 0, y: -6 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.35, delay: 0.2 }}
-            className="self-end mt-5 px-2.5 py-0.5 rounded-full bg-white/95 border border-slate-300 text-slate-800 text-[10px] font-extrabold shadow-xs"
-          >
-            福祉減免見送り（少量配慮＋分納連携）
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, x: -10 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.4, delay: 0.4 }}
-            className="self-start px-2.5 py-1 rounded-lg bg-[#1E3A5F]/95 text-white text-[10.5px] font-extrabold shadow-xs"
-          >
-            6月議会答弁：状況に応じ定期的な見直しも示唆
-          </motion.div>
+          ))}
         </div>
       )}
     </div>

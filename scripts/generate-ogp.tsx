@@ -1008,7 +1008,10 @@ async function main() {
     let lines = [news.title.slice(0, 12), news.title.slice(12, 24)].filter(Boolean);
     let impact = 'いるまオープン議会 新着検証記事・データ更新情報';
 
-    if (news.id === 'update-2026-12-02') {
+    if (news.id === 'update-2026-12-05') {
+      lines = ['かんたん表示9記事追加', '＆主要5記事を再調査反映'];
+      impact = '給食・学童・新庁舎・茶の輪・西武中など全11記事対応へ';
+    } else if (news.id === 'update-2026-12-02') {
       lines = ['かんたん表示・紙芝居公開', '＆水道料金改定を再調査反映'];
       impact = '地区センター・水道料金の2記事に1分要約＋紙芝居を導入';
     } else if (news.id === 'update-2026-11-23' || news.title.includes('いるまドック')) {

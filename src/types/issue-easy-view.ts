@@ -23,18 +23,16 @@ export interface EasyViewKeyNumber {
   tone?: 'rose' | 'amber' | 'slate' | 'emerald';
 }
 
+export type SlideStageStyle = 'illustration' | 'document';
+export type SlideBadgeTone = 'rose' | 'amber' | 'navy' | 'emerald' | 'slate';
+
 export type SlideMotionType =
-  | 'map_stamps'
-  | 'timeline_shrink'
+  | 'bottom_stamps'
+  | 'shrink_bar'
   | 'doc_highlight'
-  | 'quota_drop'
-  | 'donut_43'
-  | 'cost_bars'
-  | 'water_hike'
-  | 'water_causes'
-  | 'water_efforts'
-  | 'water_negotiation'
-  | 'water_future';
+  | 'callout_overlay'
+  | 'metric_donut'
+  | 'compare_bars';
 
 export interface SlideHighlightRect {
   topPct: number;
@@ -43,12 +41,71 @@ export interface SlideHighlightRect {
   heightPct: number;
 }
 
+export interface SlideBadgeItem {
+  text: string;
+  style?: 'pill' | 'outline' | 'stamp';
+  tone?: SlideBadgeTone;
+}
+
+export type SlideMotion =
+  | {
+      type: 'bottom_stamps';
+      badges: Array<{ text: string; tone?: SlideBadgeTone }>;
+      caption?: string;
+    }
+  | {
+      type: 'shrink_bar';
+      topBadge?: SlideBadgeItem;
+      topRow?: { left: string; right: string; rightTone?: SlideBadgeTone };
+      barLabelLeft: string;
+      barLabelRight: string;
+      barRightTone?: SlideBadgeTone;
+      fromPct: number;
+      toPct: number;
+      barTone?: 'rose' | 'emerald' | 'navy' | 'amber';
+      trackTone?: 'emerald' | 'slate';
+    }
+  | {
+      type: 'doc_highlight';
+      aspectRatio?: string;
+      caption?: string;
+      highlightRects: SlideHighlightRect[];
+    }
+  | {
+      type: 'callout_overlay';
+      topBadges?: SlideBadgeItem[];
+      bottomBar?: {
+        style?: 'split' | 'note' | 'pill';
+        left?: string;
+        right?: string;
+        rightTone?: SlideBadgeTone;
+        text?: string;
+        tone?: SlideBadgeTone;
+      };
+    }
+  | {
+      type: 'metric_donut';
+      percent: number;
+      valueText: string;
+      label: string;
+      tone?: 'rose' | 'emerald' | 'navy' | 'amber';
+      bottomPill?: { text: string; tone?: SlideBadgeTone };
+    }
+  | {
+      type: 'compare_bars';
+      bars: Array<{
+        label: string;
+        valueText: string;
+        widthPct: number;
+        tone?: 'navy' | 'emerald' | 'rose' | 'amber';
+      }>;
+    };
+
 export interface EasyViewSlideVisual {
   image: string;
   alt: string;
-  motionType?: SlideMotionType;
-  badgeText?: string;
-  highlightRects?: SlideHighlightRect[];
+  stageStyle?: SlideStageStyle;
+  motion?: SlideMotion;
 }
 
 export interface EasyViewSlide {

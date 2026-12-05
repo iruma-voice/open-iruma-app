@@ -76,8 +76,24 @@ export default function Home() {
             </Link>
           </div>
           <div className="flex flex-col gap-3">
-            {/* 2026.12.02 最新更新 */}
+            {/* 2026.12.05 最新更新 */}
             <div className="flex flex-col gap-1 pb-3 border-b border-gray-100">
+              <time className="text-sm font-medium text-gray-500">2026.12.05</time>
+              <p className="text-gray-800 leading-relaxed text-sm sm:text-base">
+                「かんたん表示・紙芝居」9記事追加 ＆ 主要5記事を再調査反映：
+                <Link className="text-blue-700 hover:text-blue-900 font-bold underline underline-offset-4 decoration-blue-200 hover:decoration-blue-700 transition-colors" href="/issues/0991ba104335">学校給食費無償化</Link>、
+                <Link className="text-blue-700 hover:text-blue-900 font-bold underline underline-offset-4 decoration-blue-200 hover:decoration-blue-700 transition-colors" href="/issues/6021a48d811a">学童保育室一括民営化</Link>、
+                <Link className="text-blue-700 hover:text-blue-900 font-bold underline underline-offset-4 decoration-blue-200 hover:decoration-blue-700 transition-colors" href="/issues/14cfec1930f9">新庁舎建て替え</Link>、
+                <Link className="text-blue-700 hover:text-blue-900 font-bold underline underline-offset-4 decoration-blue-200 hover:decoration-blue-700 transition-colors" href="/issues/01aebbf78e03">茶畑テラス「茶の輪」</Link>、
+                <Link className="text-blue-700 hover:text-blue-900 font-bold underline underline-offset-4 decoration-blue-200 hover:decoration-blue-700 transition-colors" href="/issues/918b74e27810">西武中建て替え</Link>
+                ほか4記事（全11記事対応へ拡大）
+                <br />
+                詳細は<Link className="text-blue-700 hover:text-blue-900 underline underline-offset-4 decoration-blue-200 hover:decoration-blue-700 transition-colors font-bold" href="/news/update-2026-12-05">こちら</Link>。
+              </p>
+            </div>
+
+            {/* 2026.12.02 前回更新 */}
+            <div className="flex flex-col gap-1">
               <time className="text-sm font-medium text-gray-500">2026.12.02</time>
               <p className="text-gray-800 leading-relaxed text-sm sm:text-base">
                 「かんたん表示・紙芝居」先行公開 ＆ 再調査反映：
@@ -86,18 +102,6 @@ export default function Home() {
                 （改定早見表・再調査も反映）
                 <br />
                 詳細は<Link className="text-blue-700 hover:text-blue-900 underline underline-offset-4 decoration-blue-200 hover:decoration-blue-700 transition-colors font-bold" href="/news/update-2026-12-02">こちら</Link>。
-              </p>
-            </div>
-
-            {/* 2026.11.23 前回更新 */}
-            <div className="flex flex-col gap-1">
-              <time className="text-sm font-medium text-gray-500">2026.11.23</time>
-              <p className="text-gray-800 leading-relaxed text-sm sm:text-base">
-                新着記事：
-                <Link className="text-blue-700 hover:text-blue-900 font-bold underline underline-offset-4 decoration-blue-200 hover:decoration-blue-700 transition-colors" href="/issues/d875f86c2442">行政評価・いるまドック</Link>、
-                <Link className="text-blue-700 hover:text-blue-900 font-bold underline underline-offset-4 decoration-blue-200 hover:decoration-blue-700 transition-colors" href="/issues/49e50b7d021b">情報収集アーカイブ（全36会議・一次資料）</Link>
-                <br />
-                詳細は<Link className="text-blue-700 hover:text-blue-900 underline underline-offset-4 decoration-blue-200 hover:decoration-blue-700 transition-colors font-bold" href="/news/update-2026-11-23">こちら</Link>。
               </p>
             </div>
           </div>
