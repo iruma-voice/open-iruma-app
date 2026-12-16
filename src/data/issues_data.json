@@ -2927,7 +2927,324 @@
     ],
     "status": "published",
     "content": "> 📂 **出典資料アーカイブ** ：[総合クリーンセンター停止とごみ収集休止_情報収集](/issues/0a2b5f7781a4)\n\n---\n\n## 【3分でわかる！議論のまとめ】\n\n### 📌 すぐに理解できる3行要約\n1. **何が起きたか（結論）** ：2026年10月31日にA号機、12月12日にB号機のごみクレーン2台が制御用電気部品の不具合で焼き付き運転停止。所沢市・飯能市・狭山市への焼却委託に伴い、 **約3万世帯で土曜日の可燃ごみ収集が当面休止** （先行修繕するA号機の復旧は **2027年（令和9年）1月末頃** の見込み）。\n2. **詳しい背景や理由** ：平成8年使用開始（令和7年10月時点で稼働29年と答弁）の施設では、年間約2億〜4億円の修繕費に加え、令和8年度だけでも焼却炉内部壁の耐火物一部崩落補修（当初予算 **8億9,058万7,000円** 内）や不燃物排出機破損（9月補正 **3,726万円** 増額）が連続していた。さらに令和7年9月定例会で「ダイア4市協定に緊急時の受入れ枠が未設定」と指摘されていた課題が、今回の停止で表面化した。\n3. **今後の影響やポイント** ：土曜収集休止・粗大ごみ戸別収集の新規予約受付停止・事業系ごみ受入停止が市民生活と事業者に直結する一方、所沢市との共同施設協議が破談した後の次期施設整備方針は未定のままとなっており、復旧後の再発防止・広域 BCP の整備・建て替えか長寿命化かの判断が問われている。\n\n### ▶ あなたへの影響\n> この課題は、入間市に住む全市民（特に土曜日の可燃ごみ収集が休止となる約3万世帯、クリーンセンターへの直接持ち込みを利用する家庭、事業系ごみ排出者）に、 **「週3回だった可燃ごみ収集の週2回化」「粗大ごみ戸別収集の新規予約停止」「事業系ごみの持ち込み停止」** という形で直接的な影響を与えます。\n\n### 何が起きているのか？\n\n入間市総合クリーンセンターのごみ焼却施設において、ごみピットから焼却炉へごみを運ぶクレーン2台（A号機・B号機）がいずれも制御用電気部品の不具合で焼き付き、運転を停止しました（2026年10月31日にA号機が故障し、12月12日にB号機も突発的に故障）。故障部品が受注生産品で製造・修繕に数か月かかるため、先行して修繕するA号機の復旧は **2027年（令和9年）1月末頃** の見込みとされています。\n\n現在、市は可燃ごみの焼却を近隣市（所沢市・飯能市・狭山市）に委託しています。委託先の市では土曜日の家庭ごみ収集が行われていないことから、入間市でも **土曜日の「可燃ごみ」の収集が当面休止** となりました（出典：[入間市総合クリーンセンターごみ焼却施設の故障に伴う運転停止について（第2報） - 入間市公式ホームページ](https://www.city.iruma.saitama.jp/soshiki/sogocleancenter/gomi/oshirase/15518.html)）。\n\n**影響を受ける地区（約3万世帯）** は、これまで「火・木・土」の週3回収集だった地域で、土曜日の可燃ごみ収集が行われず **週2回（火・木）** となります。\n- 金子地区\n- 藤沢地区\n- 西武地区\n- 宮寺・二本木地区の大部分（宮寺、二本木、高根、駒形富士山、大字狭山台、狭山台1・2・3丁目）\n\nお住まいの地域の通常収集曜日は、市公式の案内ページで確認できます（[地域別収集日かな検索 - 入間市公式ホームページ](https://www.city.iruma.saitama.jp/gomi_search/chikubetsu/kana.html)）。なお、土曜日の「可燃ごみ」以外の集積所での収集は通常どおり実施されますが、粗大ごみの戸別収集は新規予約受付が当面停止（予約済み分のみ収集）となり、クリーンセンターへの持ち込みも事業系ごみは受入停止となっています。\n\n### ⚖️ 主な論点・市民目線の5つの懸念\n1. **休止対象地区の分かりにくさと非常時の情報周知** ：休止対象となる約3万世帯のうち「宮寺・二本木地区の大部分」は町名単位で分かれており、市民が自宅の収集曜日を確認する負担が生じます。令和7年9月定例会では、鹿山泰隆 環境経済部長が、焼却施設停止時などの市民周知について防災行政無線・SNS・電子媒体に加えて「全ての集積所に貼り紙等を行っていきたい」と答弁していました（出典：<a href=\"https://www3.city.iruma.saitama.jp/voices2/minutes.html?FINO=1892\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 hover:text-blue-800 underline decoration-blue-300 decoration-1 underline-offset-2\">[2025年9月定例会(第3回)09月19日-05号(令和7年)]</a>）。\n2. **収集間隔の拡大と年末の持ち込み渋滞・集積所負荷** ：「火・木・土」から「火・木」の週2回となることで、木曜から翌火曜まで収集間隔が空きます。さらに粗大ごみの新規戸別予約が停止される中、家庭系ごみのクリーンセンター直接持ち込みは通常どおり継続されています。議会や審議会では、これまでも毎週土曜午前3時間に平日1日分（約200台前後）が集中し待ち時間1時間超・周辺道路一周の渋滞が発生すること（出典：<a href=\"https://www3.city.iruma.saitama.jp/voices2/minutes.html?FINO=1769\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 hover:text-blue-800 underline decoration-blue-300 decoration-1 underline-offset-2\">[2023年12月定例会(第4回)12月08日-04号(令和5年)]</a>）、年末に長蛇の列ができること（出典：<a href=\"https://www.city.iruma.saitama.jp/material/files/group/19/R8haikibutsushingikai1-0.pdf\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 hover:text-blue-800 underline decoration-blue-300 decoration-1 underline-offset-2\">[R8_令和8年度_第1回廃棄物減量等推進審議会_会議録_R8haikibutsushingikai1-0]</a>）、長期休暇明けに収集車が3回程度往復し収集遅延が起きたこと（出典：<a href=\"https://www3.city.iruma.saitama.jp/voices2/minutes.html?FINO=1820\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 hover:text-blue-800 underline decoration-blue-300 decoration-1 underline-offset-2\">[2024年9月定例会(第3回)09月13日-03号(令和6年)]</a>）が報告されており、混雑や集積所への負荷拡大が懸念されます。\n3. **1年前の議会警告「ダイア4市協定の受入れ枠未設定」の現実化** ：令和7年9月定例会で <span class=\"text-gray-500 text-sm bg-gray-100 px-1 py-0.5 rounded border border-gray-200\" data-original-path=\"../../01_議員名鑑_Members/大野勉\">[大野勉]</span> 議員が「ごみが焼却できなくなったときの対応」と解決のゴール提示、ならびにダイア4市による共同の業務継続計画（BCP）策定を求めた際、市は「有事を想定した各種のごみ受入れ許容量、いわゆる受け入れ枠などについては、この協定には定めておりません」と答弁していました（出典：<a href=\"https://www3.city.iruma.saitama.jp/voices2/minutes.html?FINO=1892\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 hover:text-blue-800 underline decoration-blue-300 decoration-1 underline-offset-2\">[2025年9月定例会(第3回)09月19日-05号(令和7年)]</a>）。今回の停止により、事前の受入れ枠や土曜収集の扱いを含めた広域調整の難しさが表面化しました。\n4. **老朽施設の連続故障と復旧後の再発リスク** ：平成8年に使用開始された総合クリーンセンターは、令和7年10月時点で稼働から29年が経過しています。令和8年度だけでも当初予算で焼却炉内部壁の耐火物一部崩落補修を計上し（出典：<a href=\"https://www3.city.iruma.saitama.jp/voices2/minutes.html?FINO=1923\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 hover:text-blue-800 underline decoration-blue-300 decoration-1 underline-offset-2\">[2026年2月都市経済常任委員会02月27日-01号(令和8年)]</a>）、9月補正予算で焼却炉下部の不燃物排出機の経年劣化破損に伴う改修費 **3,726万円** を増額したばかりでした（出典：<a href=\"https://www3.city.iruma.saitama.jp/voices2/minutes.html?FINO=1952\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 hover:text-blue-800 underline decoration-blue-300 decoration-1 underline-offset-2\">[2026年9月都市経済常任委員会09月10日-01号(令和8年)]</a>）。先行修繕するA号機が2027年1月末頃に復旧しても、他設備を含めた突発停止リスクが残ります。\n5. **所沢市との広域化破談後の次期施設未定と財政・収集体制への波及** ：建て替え等を見越した所沢市との共同処理施設協議が破談した後、次期施設の整備方針は公共施設マネジメント事業計画第1期中に検討とされ、決定に至っていません（出典：<a href=\"https://www3.city.iruma.saitama.jp/voices2/minutes.html?FINO=1855\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 hover:text-blue-800 underline decoration-blue-300 decoration-1 underline-offset-2\">[2025年2月都市経済常任委員会02月12日-01号(令和7年)]</a>）。審議会では現状のごみ処理単価が赤字であること、建替えか現状維持修繕かの判断が難しいこと、家庭ごみ有料化の検討、収集従事者の高齢化と収集委託料水準も課題に挙げられています（出典：<a href=\"https://www.city.iruma.saitama.jp/material/files/group/19/R8haikibutsushingikai1-0.pdf\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 hover:text-blue-800 underline decoration-blue-300 decoration-1 underline-offset-2\">[R8_令和8年度_第1回廃棄物減量等推進審議会_会議録_R8haikibutsushingikai1-0]</a>、<a href=\"https://www.city.iruma.saitama.jp/material/files/group/19/toushinsyo.pdf\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 hover:text-blue-800 underline decoration-blue-300 decoration-1 underline-offset-2\">[R5_令和5年度廃棄物減量等推進審議会_答申書_toushinsyo]</a>）。\n\n---\n\n## 【議論のバトン（詳細な時系列）】\n\n### 老朽化と修繕費増・所沢市との広域化調査の開始（2023年2月）\n**会議の出典元ファイルと種類** ：本会議・令和5年3月定例会（代表質疑・議案質疑）\n\n**議論のポイント** ：稼働から27年が経過した総合クリーンセンターの維持コスト（年間修繕費・電気料金）と、計画前倒しによる次期「資源化拠点施設」の検討、ならびに隣接する所沢市西部クリーンセンターと入間市宮寺清掃センターを活用した両市共同施設の可能性調査が焦点となりました。また、新最終処分場整備の中止と焼却灰の全量資源化への方針転換も審議されました。\n\n**各者の姿勢** ：\n- <span class=\"text-gray-500 text-sm bg-gray-100 px-1 py-0.5 rounded border border-gray-200\" data-original-path=\"../../01_議員名鑑_Members/宮岡治郎\">[宮岡治郎]</span> 議員：プラスチックごみの一括回収等の具体的取組と効果に加え、所沢市西部クリーンセンターと宮寺清掃センターを活用した資源化拠点施設の広域化可能性調査の目的と内容を質問しました。\n- <span class=\"text-gray-500 text-sm bg-gray-100 px-1 py-0.5 rounded border border-gray-200\" data-original-path=\"../../01_議員名鑑_Members/吉田賢一\">[吉田賢一]</span> 議員：議案第22号において、新最終処分場整備事業費 **2億827万4,000円** の減額について、これまでの経緯と減額理由を質しました。\n- 🏢 市の回答（原嶋裕子 環境経済部長）：総合クリーンセンターは平成8年の使用開始から27年を経過し、年間約2億円から4億円の施設修繕費を要し、令和4年度の電気料金は1月までで約1億4,000万円に上ると説明しました。公共施設マネジメント事業計画の予定を前倒しして資源化拠点施設への転換を検討し、令和14年度に更新時期を迎える所沢市西部クリーンセンターと宮寺清掃センターの活用による共同施設設置の可否を令和5年度中に判断する方針を示しました。新最終処分場については地権者との交渉が合意に至らず中止し、民間の資源化事業者の受入れ拡大を踏まえ焼却灰等を全量資源化する方針へ変更したと答弁しました（出典：<a href=\"https://www3.city.iruma.saitama.jp/voices2/minutes.html?FINO=1697\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 hover:text-blue-800 underline decoration-blue-300 decoration-1 underline-offset-2\">[2023年3月定例会(第1回)02月22日-02号(令和5年)]</a>）。\n\n**議論の転換点** ：市自身が「築27年で年間2〜4億円の修繕費がかかる」という厳しい施設実態を認め、単独再整備の代替策として所沢市との広域連携調査に踏み出した重要な起点です。\n\n---\n\n### 可燃ごみ週3回→週2回見直しの議論と答申（2023年7月〜2024年1月）\n**会議の出典元ファイルと種類** ：審議会・令和5年度第2回入間市廃棄物減量等推進審議会 ＆ 答申書\n\n**議論のポイント** ：今回の運転停止で結果的に約3万世帯が「週2回収集」となった可燃ごみ収集について、平時における収集日程の週6日制から週5日制（可燃ごみ週3回→週2回）への見直しが、すでに令和5年度に審議会で議論されていました。1日の作業量増加や委託業者への影響、収集委託料の水準、従事者の高齢化が問われました。\n\n**各者の姿勢** ：\n- 近藤信弘 委員・岡崎洋志 委員・浜野良一 委員（審議会委員）：近藤委員はごみ量が現状の倍近く減らない限り回数削減は厳しいと指摘し、岡崎委員は委託10社への影響を質問しました。浜野委員はダイア5市の比較で「狭山市と比べて収集委託料が1t当たり2割高く、総額にすると1億円を超える」と指摘しました。\n- 🏢 市の回答（事務局・松落義夫 エコ・クリーン政策課主幹ほか）：週5回収集にすると全10社に影響が及び、可燃ごみを週3回から週2回にする場合は **1日の作業量が単純計算で1.5倍** になるため、増車・増員や新規業者の参入が必要と説明しました（出典：<a href=\"https://www.city.iruma.saitama.jp/material/files/group/19/dainikaikaigiroku.pdf\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 hover:text-blue-800 underline decoration-blue-300 decoration-1 underline-offset-2\">[R5_令和5年度_第2回廃棄物減量等推進審議会_会議録_dainikaikaigiroku]</a>）。\n- 📝 審議会答申（小林昌幸 会長・2024年1月16日）：入間市の1人1日当たりごみ排出量が近隣市及び埼玉県平均より多いことを踏まえ、収集日程の週6日制から週5日制への見直しを答申するとともに、附帯意見で家庭ごみ有料化の早期検討、近隣市より高額な収集委託料の効率化研究、収集従事者の高齢化に伴う体制維持の危惧を申し添えました（出典：<a href=\"https://www.city.iruma.saitama.jp/material/files/group/19/toushinsyo.pdf\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 hover:text-blue-800 underline decoration-blue-300 decoration-1 underline-offset-2\">[R5_令和5年度廃棄物減量等推進審議会_答申書_toushinsyo]</a>）。\n\n**議論の転換点** ：可燃ごみ収集を週3回から週2回へ減らすと現場作業量が1.5倍になること、収集従事者の高齢化が進んでいることなど、収集体制の制約が公式に整理されました。\n\n---\n\n### クリーンセンターの持ち込み車両渋滞と年末受付時間（2023年12月）\n**会議の出典元ファイルと種類** ：本会議・令和5年12月定例会（一般質問）\n\n**議論のポイント** ：毎週土曜日や大型連休明け・年末に集中する家庭ごみの直接搬入車両による周辺道路の渋滞実態と、年末最終日（12月29日）の受付時間が近隣市より早いことによる混雑集中が取り上げられました。\n\n**各者の姿勢** ：\n- 金澤秀信 議員：盆休み明けや年末だけでなく、毎週土曜日や大型連休明けの月曜日にはクリーンセンター周辺道路を一周するほど持ち込み車両の渋滞が多発していると指摘し、12月29日の終了時刻（入間市午前11時30分）を所沢・狭山・川越（午後3時半〜4時）と比較して質問しました。\n- 🏢 市の回答（岸道博 環境経済部長）：直接搬入は令和4年度で1日平均約200台あり、特に **土曜日は午前中の受付3時間のうちに平日1日分の200台前後が搬入され、待ち時間が1時間を超えることもある** と認めました。交通整理員や職員総出での誘導に加え、ダウンロード数約2万8,000件（令和5年10月末時点）のごみ分別アプリやSNSでの混雑情報発信を進めると答弁しました（出典：<a href=\"https://www3.city.iruma.saitama.jp/voices2/minutes.html?FINO=1769\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 hover:text-blue-800 underline decoration-blue-300 decoration-1 underline-offset-2\">[2023年12月定例会(第4回)12月08日-04号(令和5年)]</a>）。\n\n**議論の転換点** ：平時でも土曜午前や年末には施設周辺が一周するほど渋滞していた事実が共有され、土曜可燃ごみ収集休止や粗大ごみ新規予約停止に伴う持ち込み需要増への警戒材料となりました。\n\n---\n\n### 可燃ごみ週3回に対する市民意向と休暇明けの収集負荷（2024年9月）\n**会議の出典元ファイルと種類** ：本会議・令和6年9月定例会（一般質問）\n\n**議論のポイント** ：可燃ごみ週3回収集に対する市民の満足度と、長期休暇明けにごみ量が増えた際の収集車両の稼働負荷が議論されました。\n\n**各者の姿勢** ：\n- <span class=\"text-gray-500 text-sm bg-gray-100 px-1 py-0.5 rounded border border-gray-200\" data-original-path=\"../../01_議員名鑑_Members/吉田賢一\">[吉田賢一]</span> 議員：令和4年度ごみ減量化アンケート等について質問しました。\n- <span class=\"text-gray-500 text-sm bg-gray-100 px-1 py-0.5 rounded border border-gray-200\" data-original-path=\"../../01_議員名鑑_Members/古仲リカ\">[古仲リカ]</span> 議員：長期休暇明けのごみ収集時間遅延等について質しました。\n- 🏢 市の回答（岸道博 環境経済部長）：令和4年度アンケート（1,000名対象・回答382名）で、現在の可燃ごみ週3回について **74%が「適切」** 、20%が「減らしてもよい」と回答したと報告しました。また、収集車が途中で満杯になった際はクリーンセンター等へ下ろしに戻るため時間を要し、長期休暇明けには **3回程度往復した状況もあった** と説明しました（出典：<a href=\"https://www3.city.iruma.saitama.jp/voices2/minutes.html?FINO=1820\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 hover:text-blue-800 underline decoration-blue-300 decoration-1 underline-offset-2\">[2024年9月定例会(第3回)09月13日-03号(令和6年)]</a>）。\n\n**議論の転換点** ：市民の7割超が週3回収集を支持していたことと、長期休暇明けは現行体制でも収集車3往復の負荷が生じていたことが確認されました。\n\n---\n\n### 築28年の焼却炉と寿命「約40年（令和17年頃）」の見通し（2024年11月）\n**会議の出典元ファイルと種類** ：審議会・令和6年度第1回入間市廃棄物減量等推進審議会\n\n**議論のポイント** ：築28年を迎えた焼却炉の運転時間・燃焼方式と、施設寿命を見据えた建て替え・長寿命化・広域化の方向性が議論されました。\n\n**各者の姿勢** ：\n- 吉岡和広 委員・齊藤定利 委員（審議会委員）：吉岡委員は焼却炉の熱量が足りているかを問い、齊藤委員は築28年を迎えた施設の移転・建て替え方針や莫大な維持費・建設費、広域化の方向性を質問しました。\n- 🏢 市の回答（石井治彦 総合クリーンセンター所長 ／ 石見彩 エコ・クリーン政策課長）：焼却炉は砂を使って燃やし鉄・不燃物を残渣として抜き出す方式で、午前8時から午後12時までの16時間運転（月曜朝のみ灯油バーナー加熱）を行い熱量は足りていると説明しました。寿命は中間的な大規模改修等を行いつつ **約40年（令和17年頃が目途）** と見込みつつ、建物は残して中身を入れ替える長寿命化技術も含めライフサイクルコストで比較判断すると答弁しました（出典：<a href=\"https://www.city.iruma.saitama.jp/material/files/group/19/kaigiroku.pdf\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 hover:text-blue-800 underline decoration-blue-300 decoration-1 underline-offset-2\">[R6_令和6年度_第1回廃棄物減量等推進審議会_会議録_kaigiroku]</a>）。\n\n---\n\n### 所沢市との共同施設協議が破談・応援協定の使用実績なし（2025年2月）\n**会議の出典元ファイルと種類** ：委員会・令和7年2月都市経済常任委員会\n\n**議論のポイント** ：令和7年度当初予算（ごみ中間処理事業費 **8億5,089万7,000円** ）の審査において、期待されていた所沢市との共同焼却施設協議が破談に至った後の市の方針と、故障・災害時に近隣市と助け合う相互応援協定の実績が問われました。\n\n**各者の姿勢** ：\n- <span class=\"text-gray-500 text-sm bg-gray-100 px-1 py-0.5 rounded border border-gray-200\" data-original-path=\"../../01_議員名鑑_Members/長谷川渉\">[長谷川渉]</span> 委員：所沢市との協議が破談になった経過に触れ、令和7年度中に新たな方針を示す予定があるか質しました。\n- <span class=\"text-gray-500 text-sm bg-gray-100 px-1 py-0.5 rounded border border-gray-200\" data-original-path=\"../../01_議員名鑑_Members/大野勉\">[大野勉]</span> 委員：焼却施設が故障した際などに所沢市等へお願いする相互応援協定の過去の使用実績の有無を確認しました。\n- 🏢 市の回答（環境経済部参事兼総合クリーンセンター所長）：所沢市以外の自治体との連携も含め検討が必要であるため、公共施設マネジメント事業計画の第1期中に方針を出す予定とし、令和7年度中の早急な方針決定は難しいと答弁しました。また、日高市（処理施設なし）を除くダイア4市で可燃ごみのみの相互応援協定を結んでいるものの、 **相互に処理をやり合った過去の実績は今のところない** と回答しました（出典：<a href=\"https://www3.city.iruma.saitama.jp/voices2/minutes.html?FINO=1855\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 hover:text-blue-800 underline decoration-blue-300 decoration-1 underline-offset-2\">[2025年2月都市経済常任委員会02月12日-01号(令和7年)]</a>）。\n\n**議論の転換点** ：所沢市との共同処理構想が白紙に戻り、さらにダイア4市協定も一度も実働したことがない（ノウハウ・実績がない）状態であることが明らかになりました。\n\n---\n\n### 「焼却停止時はどうするのか」—協定受入れ枠未設定への警鐘（2025年9月〜10月）\n**会議の出典元ファイルと種類** ：本会議・令和7年9月定例会（一般質問） ／ 委員会・令和7年9月決算特別委員会\n\n**議論のポイント** ：2025年7月に発生した蕨戸田衛生センターの火災事故を受け、クリーンセンターの破砕機発火件数の推移、焼却停止時の対応と市民への「いつまで我慢すればよいのか」というゴール提示、ならびにダイア4市共同 BCP の必要性が正面から議論されました。\n\n**各者の姿勢** ：\n- <span class=\"text-gray-500 text-sm bg-gray-100 px-1 py-0.5 rounded border border-gray-200\" data-original-path=\"../../01_議員名鑑_Members/大野勉\">[大野勉]</span> 議員（9月定例会）：市民は不便さをいつまで我慢すればよいのかを知りたいとして、焼却停止時の解決方法とゴール提示を求めました。また、発生ごみを所沢・狭山・飯能へどう分担するかといった数値目標を含む共同業務継続計画（BCP）策定の可能性を質しました。\n- 🏢 市の回答（鹿山泰隆 環境経済部長）：破砕機の炎感知件数は令和4年度96件、令和5年度110件、令和6年度125件、令和7年度6月まで20件（自動消火等により大規模火災には至っていない）と説明しました。また、蕨戸田衛生センター火災時は翌日の県要請に対し1日10トンの受入れを申し出たものの不要となり、その間 **蕨市・戸田市のごみ収集は3日間中止** されたと報告しました。一方で、ダイア4市協定について **「有事を想定した各種のごみ受入れ許容量、いわゆる受け入れ枠などについては、この協定には定めておりません」** と答弁し、受入れ条件を整理して計画策定の必要性を確認していく段階にあると述べました（出典：<a href=\"https://www3.city.iruma.saitama.jp/voices2/minutes.html?FINO=1892\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 hover:text-blue-800 underline decoration-blue-300 decoration-1 underline-offset-2\">[2025年9月定例会(第3回)09月19日-05号(令和7年)]</a>）。\n- 決算特別委員会（10月10日）：令和6年度ごみ中間処理事業費決算は **8億2,289万834円** となりました。 <span class=\"text-gray-500 text-sm bg-gray-100 px-1 py-0.5 rounded border border-gray-200\" data-original-path=\"../../01_議員名鑑_Members/永澤美恵子\">[永澤美恵子]</span> 委員が所沢市との共同施設破談の影響（共同研究の組成調査委託費は入間市負担 **586万5,000円** ・所沢市同額）を問うたのに対し、環境経済部副参事は施設が稼働から29年経過しており整備には相当の費用がかかるため公共施設マネジメント事業計画に位置づけて整備方法を検討すると回答しました。 <span class=\"text-gray-500 text-sm bg-gray-100 px-1 py-0.5 rounded border border-gray-200\" data-original-path=\"../../01_議員名鑑_Members/大野勉\">[大野勉]</span> 委員の収集運搬委託費に関する質疑に対し、所長は委託費見直しの必要性を感じている旨を答弁しました（出典：<a href=\"https://www3.city.iruma.saitama.jp/voices2/minutes.html?FINO=1899\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 hover:text-blue-800 underline decoration-blue-300 decoration-1 underline-offset-2\">[2025年9月決算特別委員会10月10日-03号(令和7年)]</a>）。\n\n**議論の転換点** ：今回の停止の約1年前に、すでに議会で「焼却停止時の近隣分担・受入れ枠・ゴール提示」が問われており、協定に受入れ枠が定められていなかった事実が公式記録に残っていました。\n\n---\n\n### 耐火物崩落・不燃物排出機破損と処理単価赤字（2026年2月〜9月）\n**会議の出典元ファイルと種類** ：委員会・令和8年2月／9月都市経済常任委員会 ＆ 令和7年度第4回〜令和8年度第2回審議会\n\n**議論のポイント** ：令和8年度に入り、焼却施設の老朽化に伴う修繕事案が相次いで予算化されると同時に、審議会では処理コストの上昇と赤字構造、施設更新方式の難しさが議論されました。\n\n**各者の姿勢と経過** ：\n- **令和8年2月都市経済常任委員会（2月27日）** ：令和8年度当初予算のごみ中間処理事業費は **8億9,058万7,000円** となり、定期修繕に加えて **焼却炉内部壁の耐火物一部崩落の補修工事** を行う予定が説明されました（出典：<a href=\"https://www3.city.iruma.saitama.jp/voices2/minutes.html?FINO=1923\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 hover:text-blue-800 underline decoration-blue-300 decoration-1 underline-offset-2\">[2026年2月都市経済常任委員会02月27日-01号(令和8年)]</a>）。\n- **廃棄物減量等推進審議会（3月〜9月）** ：有賀健高 委員が処理単価の赤字有無を問い、増田暁伸 所長は **「現状、処理単価は赤字の状況です」** と答弁し、事業系処理手数料の改定（激変緩和1.5倍）でも部品価格等の高騰が影響していると説明しました。また小林昌幸 会長は年末持ち込みの長蛇の列に言及し、岡崎洋志 委員は家庭ごみ有料化の検討を求めました。次期施設について増田所長は、民間活力を導入する **DBO 方式等も含め「建替えか現状を維持し修繕していくのかの選択は非常に難しい課題」** と述べました（出典：<a href=\"https://www.city.iruma.saitama.jp/material/files/group/19/R8haikibutsushingikai1-0.pdf\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 hover:text-blue-800 underline decoration-blue-300 decoration-1 underline-offset-2\">[R8_令和8年度_第1回廃棄物減量等推進審議会_会議録_R8haikibutsushingikai1-0]</a>）。\n- **令和8年9月都市経済常任委員会（9月10日）** ：補正予算（第4号）において、 **焼却炉下部の不燃物排出機が経年劣化により破損** した改修工事費として、建物管理費 **3,726万円** が増額されました（同委員会では個別質疑なく原案可決。出典：<a href=\"https://www3.city.iruma.saitama.jp/voices2/minutes.html?FINO=1952\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 hover:text-blue-800 underline decoration-blue-300 decoration-1 underline-offset-2\">[2026年9月都市経済常任委員会09月10日-01号(令和8年)]</a>）。\n\n---\n\n### クレーン2台焼き付きによる運転停止と土曜収集休止（2026年10月〜12月）\n**会議の出典元ファイルと種類** ：入間市公式発表（第2報・2026年12月）\n\n**議論のポイント** ：耐火物崩落補修や不燃物排出機破損の改修が続いた矢先、焼却炉の稼働に不可欠なごみクレーン2台が相次いで故障しました。\n\n**経過と市の対応（ファクト）** ：\n- 2026年10月31日、ごみピットから焼却炉へごみを運ぶクレーン **A号機** が制御用電気部品の不具合で焼き付き故障。\n- 2026年12月12日、残る **B号機** も同様の制御用電気部品の不具合で突発的に故障し、焼却施設が運転停止。\n- 故障部品が受注生産品のため製造・修繕に数か月を要し、先行修繕するA号機の復旧見込みは **2027年（令和9年）1月末頃** 。\n- 可燃ごみの焼却を近隣3市（所沢市・飯能市・狭山市）へ委託し、委託先各市に土曜日の家庭ごみ収集がないことから、入間市でも約3万世帯を対象に土曜日の可燃ごみ収集を当面休止。粗大ごみ戸別収集の新規予約受付と事業系ごみの持ち込み受入れも停止となりました（出典：[入間市総合クリーンセンターごみ焼却施設の故障に伴う運転停止について（第2報） - 入間市公式ホームページ](https://www.city.iruma.saitama.jp/soshiki/sogocleancenter/gomi/oshirase/15518.html)）。\n\n---\n\n## 【もっと深く知る（実態・比較・構造）】\n\n### 📊 ごみ種別ごとの収集・受け入れ対応一覧（2026年12月時点）\n\n土曜日の「可燃ごみ」以外の集積所での収集は、通常どおり実施されています。\n\n| 区分 | 対応状況 | 備考 | 根拠 |\n| --- | --- | --- | --- |\n| **可燃ごみ** | 土曜日を除き通常どおり（土曜は収集なし） | 所沢市・飯能市・狭山市で処理（約3万世帯が火・木の週2回化） | [市公式発表（第2報）](https://www.city.iruma.saitama.jp/soshiki/sogocleancenter/gomi/oshirase/15518.html) |\n| **不燃ごみ** | 通常どおり収集 | 民間委託に切り替え | [市公式発表（第2報）](https://www.city.iruma.saitama.jp/soshiki/sogocleancenter/gomi/oshirase/15518.html) |\n| **資源ごみ（プラ・ビン・缶・古布・紙類・有害ごみ等）** | 通常どおり収集 | 変更なし（民間委託） | [市公式発表（第2報）](https://www.city.iruma.saitama.jp/soshiki/sogocleancenter/gomi/oshirase/15518.html) |\n| **粗大ごみ（戸別収集）** | 予約済み分のみ収集 | **新たな予約受付は当面停止** | [市公式発表（第2報）](https://www.city.iruma.saitama.jp/soshiki/sogocleancenter/gomi/oshirase/15518.html) |\n| **クリーンセンターへの持ち込み** | 家庭系ごみ（個人のみ・粗大ごみ含む）は通常どおり | **事業系ごみは受入停止** ／近隣市の清掃事業所への個人持ち込みは不可 | [市公式発表（第2報）](https://www.city.iruma.saitama.jp/soshiki/sogocleancenter/gomi/oshirase/15518.html) |\n\n### 📊 総合クリーンセンターの予算・故障・改修の推移\n\n| 時期・年度 | 主な金額・事象 | 内容・背景 | 根拠（議事録等） |\n| --- | --- | --- | --- |\n| **平成8年〜** | 施設使用開始 | 令和7年10月時点で稼働29年経過（寿命約40年・令和17年頃目途） | <a href=\"https://www3.city.iruma.saitama.jp/voices2/minutes.html?FINO=1697\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 hover:text-blue-800 underline decoration-blue-300 decoration-1 underline-offset-2\">[2023年3月定例会(第1回)02月22日-02号(令和5年)]</a> / <a href=\"https://www.city.iruma.saitama.jp/material/files/group/19/kaigiroku.pdf\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 hover:text-blue-800 underline decoration-blue-300 decoration-1 underline-offset-2\">[R6_令和6年度_第1回廃棄物減量等推進審議会_会議録_kaigiroku]</a> |\n| **令和4年度** | 修繕費年2〜4億円・電気代約1.4億円 | 電気料金は令和5年1月までで約1億4,000万円。直接搬入は1日平均約200台 | <a href=\"https://www3.city.iruma.saitama.jp/voices2/minutes.html?FINO=1697\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 hover:text-blue-800 underline decoration-blue-300 decoration-1 underline-offset-2\">[2023年3月定例会(第1回)02月22日-02号(令和5年)]</a> / <a href=\"https://www3.city.iruma.saitama.jp/voices2/minutes.html?FINO=1769\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 hover:text-blue-800 underline decoration-blue-300 decoration-1 underline-offset-2\">[2023年12月定例会(第4回)12月08日-04号(令和5年)]</a> |\n| **令和6年度決算** | ごみ中間処理事業費 **8億2,289万834円** | 焼却破砕施設の運転管理・安定稼働修繕。所沢市との共同調査費は市負担586万5,000円 | <a href=\"https://www3.city.iruma.saitama.jp/voices2/minutes.html?FINO=1899\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 hover:text-blue-800 underline decoration-blue-300 decoration-1 underline-offset-2\">[2025年9月決算特別委員会10月10日-03号(令和7年)]</a> |\n| **令和7年度当初** | ごみ中間処理事業費 **8億5,089万7,000円** | 運転管理業務・維持修繕。所沢市との共同施設協議破談を報告 | <a href=\"https://www3.city.iruma.saitama.jp/voices2/minutes.html?FINO=1855\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 hover:text-blue-800 underline decoration-blue-300 decoration-1 underline-offset-2\">[2025年2月都市経済常任委員会02月12日-01号(令和7年)]</a> |\n| **令和8年度当初** | ごみ中間処理事業費 **8億9,058万7,000円** | 定期修繕に加え **焼却炉内部壁の耐火物一部崩落補修工事** を計上 | <a href=\"https://www3.city.iruma.saitama.jp/voices2/minutes.html?FINO=1923\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 hover:text-blue-800 underline decoration-blue-300 decoration-1 underline-offset-2\">[2026年2月都市経済常任委員会02月27日-01号(令和8年)]</a> |\n| **令和8年9月補正** | 建物管理費 **3,726万円増額** | **焼却炉下部の不燃物排出機が経年劣化により破損** した改修工事 | <a href=\"https://www3.city.iruma.saitama.jp/voices2/minutes.html?FINO=1952\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 hover:text-blue-800 underline decoration-blue-300 decoration-1 underline-offset-2\">[2026年9月都市経済常任委員会09月10日-01号(令和8年)]</a> |\n| **2026年10〜12月** | **クレーン2台焼き付き・運転停止** | 10/31 A号機故障、12/12 B号機突発故障。近隣3市へ焼却委託・土曜可燃収集休止 | [市公式発表（第2報）](https://www.city.iruma.saitama.jp/soshiki/sogocleancenter/gomi/oshirase/15518.html) |\n\n### 🗾 広域連携・近隣自治体に関する一次資料上の比較\n\n議事録および審議会資料では、近隣市や県内の状況について以下の点が言及されています。\n\n- **ダイア4市相互応援協定の仕組みと実績** ：埼玉県西部地域まちづくり協議会5市（ダイア5市）のうち、処理施設を持たない日高市を除く4市（所沢市・飯能市・狭山市・入間市）で可燃ごみのみの相互応援協定を締結しています。令和7年2月時点で相互に処理をやり合った過去実績はなく、令和7年9月定例会でも緊急時の「受入れ枠」は協定に定めていないことが答弁されています（出典：<a href=\"https://www3.city.iruma.saitama.jp/voices2/minutes.html?FINO=1855\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 hover:text-blue-800 underline decoration-blue-300 decoration-1 underline-offset-2\">[2025年2月都市経済常任委員会02月12日-01号(令和7年)]</a>、<a href=\"https://www3.city.iruma.saitama.jp/voices2/minutes.html?FINO=1892\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 hover:text-blue-800 underline decoration-blue-300 decoration-1 underline-offset-2\">[2025年9月定例会(第3回)09月19日-05号(令和7年)]</a>）。\n- **家庭ごみ収集委託料の水準** ：令和5年度第2回廃棄物減量等推進審議会において、浜野良一 委員から「ダイア5市の比較で、狭山市と比べて収集委託料が1t当たり2割高く、総額にすると1億円を超える」との指摘があり、令和6年1月答申の附帯意見でも効率的な収集運搬の仕組み研究が求められました（出典：<a href=\"https://www.city.iruma.saitama.jp/material/files/group/19/dainikaikaigiroku.pdf\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 hover:text-blue-800 underline decoration-blue-300 decoration-1 underline-offset-2\">[R5_令和5年度_第2回廃棄物減量等推進審議会_会議録_dainikaikaigiroku]</a>、<a href=\"https://www.city.iruma.saitama.jp/material/files/group/19/toushinsyo.pdf\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 hover:text-blue-800 underline decoration-blue-300 decoration-1 underline-offset-2\">[R5_令和5年度廃棄物減量等推進審議会_答申書_toushinsyo]</a>）。\n- **年末最終日の持ち込み受付時間** ：令和5年12月定例会では、年末最終日（12月29日）の直接搬入受付が、入間市（午前11時30分終了）に対し所沢市（午後4時）、狭山市（午後3時30分）、川越市（午後4時）と長く設定されている点（飯能市は29日休業）が金澤秀信 議員により比較提示されました（出典：<a href=\"https://www3.city.iruma.saitama.jp/voices2/minutes.html?FINO=1769\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 hover:text-blue-800 underline decoration-blue-300 decoration-1 underline-offset-2\">[2023年12月定例会(第4回)12月08日-04号(令和5年)]</a>）。\n- **他施設の停止事例（蕨戸田衛生センター火災）** ：令和7年7月の火災では、入間市は県からの要請を受け1日10トンの受入れを申し出ましたが、より近接する自治体での受入れが可能となり不要となりました。この際、蕨市・戸田市のごみ収集は3日間の中止を余儀なくされたと報告されています（出典：<a href=\"https://www3.city.iruma.saitama.jp/voices2/minutes.html?FINO=1892\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 hover:text-blue-800 underline decoration-blue-300 decoration-1 underline-offset-2\">[2025年9月定例会(第3回)09月19日-05号(令和7年)]</a>）。\n- **家庭ごみ有料化と県内の動向** ：令和8年度第1回審議会では、増田暁伸 所長が「全国では6割以上の自治体が家庭ごみ有料化をしている一方で、埼玉県内では導入が少ない状況」と説明しつつ、今後の重要な検討課題との認識を示しています（出典：<a href=\"https://www.city.iruma.saitama.jp/material/files/group/19/R8haikibutsushingikai1-0.pdf\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 hover:text-blue-800 underline decoration-blue-300 decoration-1 underline-offset-2\">[R8_令和8年度_第1回廃棄物減量等推進審議会_会議録_R8haikibutsushingikai1-0]</a>）。なお、市の財政見通しや手数料改定の全体像は [財政の逼迫_審議会情報収集](/issues/6cc6cd99ae28) でも確認できます。\n\n---\n\n## 【これからの議論のために】\n\n### 📅 今後のスケジュール（予定）\n\n- **2027年（令和9年）1月末頃** ：先行して修繕するごみクレーン **A号機の復旧見込み** （故障部品が受注生産品のため製造・修繕に数か月を要する／出典：[市公式発表（第2報）](https://www.city.iruma.saitama.jp/soshiki/sogocleancenter/gomi/oshirase/15518.html)）。\n- **公共施設マネジメント事業計画 第1期中** ：所沢市との共同処理施設協議破談を受け、他自治体との連携を含めた次期ごみ処理施設の整備方針を検討（出典：<a href=\"https://www3.city.iruma.saitama.jp/voices2/minutes.html?FINO=1855\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 hover:text-blue-800 underline decoration-blue-300 decoration-1 underline-offset-2\">[2025年2月都市経済常任委員会02月12日-01号(令和7年)]</a>）。\n- **令和11年〜令和20年（公マネ第2期）** ：公共施設マネジメント事業計画上の再整備検討・実施位置づけ（出典：<a href=\"https://www3.city.iruma.saitama.jp/voices2/minutes.html?FINO=1697\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 hover:text-blue-800 underline decoration-blue-300 decoration-1 underline-offset-2\">[2023年3月定例会(第1回)02月22日-02号(令和5年)]</a>、<a href=\"https://www3.city.iruma.saitama.jp/voices2/minutes.html?FINO=1855\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 hover:text-blue-800 underline decoration-blue-300 decoration-1 underline-offset-2\">[2025年2月都市経済常任委員会02月12日-01号(令和7年)]</a>）。\n- **令和17年頃** ：中間的大規模改修を行いつつ見込まれる現行施設の寿命（約40年）の目途（出典：<a href=\"https://www.city.iruma.saitama.jp/material/files/group/19/kaigiroku.pdf\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 hover:text-blue-800 underline decoration-blue-300 decoration-1 underline-offset-2\">[R6_令和6年度_第1回廃棄物減量等推進審議会_会議録_kaigiroku]</a>）。\n\n### ⚠️ 市民として注目すべきポイント（未解決の問い）\n\n1. **B号機の復旧見通しと緊急修繕の総コスト** ：先行修繕するA号機は2027年1月末頃の復旧見込みとされていますが、B号機の復旧時期や2台体制への完全復帰見通し、さらにクレーン修繕および近隣3市への焼却委託・民間委託切替にかかる追加財政負担の全体像はまだ示されていません。\n2. **「10月31日のA号機故障」から全面停止に至る予防保全の検証** ：10月末に1台目が故障した時点で、残るB号機の点検や予備部品確保、近隣市との事前受入れ調整をどこまで進めていたのか、同種の制御用電気部品トラブルを防ぐ再発防止策の検証が求められます。\n3. **年末・年始の収集負荷と市民周知の実効性** ：約3万世帯で火・木の週2回収集となる中、ゴミの増加が見込まれる年末時期の集積所の状況や直接持ち込み車両の渋滞、さらに令和7年9月定例会で答弁された「防災行政無線・SNS・全集積所への貼り紙」が現場で機能したかの点検が欠かせません。\n4. **次期施設の方向性と「ごみ減量・負担」の合意形成** ：所沢市との協議破談後、建替え（DBO方式等の民間活力導入を含む）・長寿命化（中身入替）・他市との広域連携のどれを選ぶのか、そして処理単価の赤字解消（家庭ごみ有料化や収集回数見直しの是非）をどう市民と議論するのかが最大の焦点です。\n\n#### ❓ 次の議会で確認すべき問い\n- 2026年10月31日のA号機故障から12月12日のB号機故障までの間にどのような点検・部品手配が行われていたのか、またB号機の復旧時期と緊急委託・修繕費の総額はいくらか？\n- 令和7年9月定例会で「ダイア4市協定に受入れ枠を定めていない」と答弁されていた緊急時対応について、今回の3市委託で明らかになった受入れ上限・輸送・収集曜日（土曜休止）の課題をどう共同 BCP に反映させるのか？\n- 事業系ごみの受入停止と粗大ごみ戸別収集の新規受付停止により生じた事業者・市民への影響に対し、再開見通しと補完策をどう示すのか？\n- 令和8年度に耐火物崩落補修・不燃物排出機破損・クレーン2台焼き付きが連続した状況を受け、寿命目途とされる令和17年頃まで施設を維持できるのか、それとも次期施設方針の決定を前倒しするのか？\n\n#### ✅ どうすれば「良い選択」になるか\n\n| 考え方の軸 | 問いかけ |\n| --- | --- |\n| **情報の透明性とゴール提示** | 市民が「いつまで・どの地域で・何を我慢すればよいのか」を迷わず確認できるよう、A号機・B号機の工程と再開基準が具体的に示されているか？ |\n| **予防保全と緊急時 BCP** | 単発の修繕にとどまらず、老朽設備の制御部品や共通不具合の点検体制と、近隣市との具体的な受入れ枠・収集計画を定めた実践的な BCP が整えられるか？ |\n| **ライフサイクルコストと住民合意** | 建替え・長寿命化・他市広域連携の総費用を比較公開した上で、収集回数やごみの減量・有料化といった市民負担のあり方を含めて丁寧な合意形成が行われるか？ |\n\n> > 「特に何か問題が発生し、市民に迷惑がかかるような場合、市民はその不便さをいつまで我慢すればよいのかを知りたいと思います。市として問題解決の方法とゴールを市民に知らせる必要があるのではないかと思います」（<a href=\"https://www3.city.iruma.saitama.jp/voices2/minutes.html?FINO=1892\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 hover:text-blue-800 underline decoration-blue-300 decoration-1 underline-offset-2\">[2025年9月定例会(第3回)09月19日-05号(令和7年)]</a>、<span class=\"text-gray-500 text-sm bg-gray-100 px-1 py-0.5 rounded border border-gray-200\" data-original-path=\"../../01_議員名鑑_Members/大野勉\">[大野勉]</span> 議員）\n\nこの総合クリーンセンターの運転停止とごみ収集休止をめぐる議論は、2027年1月末頃のA号機復旧まで——そして復旧後のBCP整備と次期ごみ処理施設の選択が固まるまで——市民が注視し続けるべきテーマです。\n\n<!-- ※ご意見・フィードバック（Tallyフォームおよびリアクション機能）は、モバイルアプリ側が記事下部に共通コンポーネントとして自動配置するため、Markdown記事内へのiframe直書きは不要です -->",
-    "easyView": null
+    "easyView": {
+      "articleId": "c98c787891fd",
+      "sourceUpdated": "2026-12-16",
+      "readingTimeMin": 1,
+      "tldr": {
+        "what": "ごみ焼却用クレーン2台が相次いで故障し、焼却施設が運転停止。近隣3市への焼却委託により、約3万世帯で土曜日の可燃ごみ収集が当面休止となりました。",
+        "why": "平成8年使用開始の老朽施設で、耐火物の崩落補修や不燃物排出機の破損が続いていました。令和7年9月定例会では、ダイア4市協定に緊急時の受け入れ枠が定められていないことも答弁されていました。",
+        "next": "先行修繕するA号機の復旧は2027年1月末頃の見込みです。B号機の復旧時期や追加費用の総額、所沢市との共同施設協議が破談した後の次期施設方針は、一次資料に未記載（未定）です。"
+      },
+      "keyNumbers": [
+        {
+          "label": "土曜の可燃ごみ収集が休止の世帯",
+          "value": "約3万世帯",
+          "note": "火・木・土の週3回 → 火・木の週2回",
+          "tone": "rose"
+        },
+        {
+          "label": "A号機の復旧見込み",
+          "value": "2027年1月末頃",
+          "note": "故障部品が受注生産品のため数か月かかる",
+          "tone": "amber"
+        },
+        {
+          "label": "令和8年9月補正の増額",
+          "value": "3,726万円",
+          "note": "不燃物排出機の破損に伴う改修費",
+          "tone": "slate"
+        }
+      ],
+      "slides": [
+        {
+          "step": 1,
+          "tag": "何が起きた",
+          "headline": "クレーン2台が相次いで故障し焼却施設が停止",
+          "summary": "10月31日にA号機、12月12日にB号機のクレーンが制御用電気部品の不具合で焼き付き、焼却施設が運転停止しました。",
+          "points": [
+            "ごみピットから焼却炉へごみを運ぶクレーン2台が停止",
+            "故障部品は受注生産品で、製造・修繕に数か月かかる"
+          ],
+          "visual": {
+            "image": "/images/issues/c98c787891fd/slide1-crane.jpg",
+            "alt": "ごみクレーン2台が停止し、焼却炉が止まっているイメージ図",
+            "stageStyle": "illustration",
+            "motion": {
+              "type": "bottom_stamps",
+              "badges": [
+                {
+                  "text": "10/31 A号機が故障",
+                  "tone": "amber"
+                },
+                {
+                  "text": "12/12 B号機も故障",
+                  "tone": "rose"
+                },
+                {
+                  "text": "焼却施設が運転停止",
+                  "tone": "navy"
+                }
+              ],
+              "caption": "故障部品は受注生産品のため、製造・修繕に数か月"
+            }
+          },
+          "sourceLabel": "入間市公式発表（運転停止について・第2報）"
+        },
+        {
+          "step": 2,
+          "tag": "土曜の収集",
+          "headline": "近隣3市へ焼却を委託し土曜の可燃ごみ収集が休止",
+          "summary": "焼却は所沢・飯能・狭山の3市へ委託。委託先に土曜収集がなく、約3万世帯で土曜の可燃ごみ収集が当面休止です。",
+          "points": [
+            "対象は金子・藤沢・西武の各地区と、宮寺・二本木地区の大部分",
+            "「火・木・土」の週3回から「火・木」の週2回になる"
+          ],
+          "visual": {
+            "image": "/images/issues/c98c787891fd/slide2-outsource.jpg",
+            "alt": "入間市から近隣3市へ焼却を委託し、土曜の収集がなくなるイメージ図",
+            "stageStyle": "illustration",
+            "motion": {
+              "type": "shrink_bar",
+              "topBadge": {
+                "text": "約3万世帯が対象",
+                "style": "stamp",
+                "tone": "rose"
+              },
+              "barLabelLeft": "週3回（火・木・土）",
+              "barLabelRight": "週2回（火・木）",
+              "barRightTone": "rose",
+              "fromPct": 100,
+              "toPct": 67,
+              "barTone": "rose",
+              "trackTone": "slate"
+            }
+          },
+          "sourceLabel": "入間市公式発表（第2報）／本編「何が起きているのか？」"
+        },
+        {
+          "step": 3,
+          "tag": "ごみ種別",
+          "headline": "ごみの種類で対応が違う：不燃・資源は通常どおり",
+          "summary": "不燃・資源ごみは通常どおり。粗大ごみは新規予約が停止し、事業系ごみはクリーンセンターへの持ち込みも停止です。",
+          "points": [
+            "家庭系ごみの持ち込み（個人のみ・粗大ごみ含む）は通常どおり",
+            "近隣市の清掃事業所への個人持ち込みは不可"
+          ],
+          "visual": {
+            "image": "/images/issues/c98c787891fd/slide3-types.jpg",
+            "alt": "ごみ種別ごとの対応を信号の色で分けたカード図",
+            "stageStyle": "illustration",
+            "motion": {
+              "type": "callout_overlay",
+              "topBadges": [
+                {
+                  "text": "不燃・資源：通常どおり",
+                  "style": "pill",
+                  "tone": "emerald"
+                },
+                {
+                  "text": "事業系：受入停止",
+                  "style": "stamp",
+                  "tone": "rose"
+                }
+              ],
+              "bottomBar": {
+                "style": "split",
+                "left": "粗大ごみ：予約済み分のみ",
+                "right": "新規予約は当面停止",
+                "rightTone": "rose"
+              }
+            }
+          },
+          "sourceLabel": "入間市公式発表（第2報）／本編「ごみ種別ごとの収集・受け入れ対応一覧」"
+        },
+        {
+          "step": 4,
+          "tag": "老朽化",
+          "headline": "令和8年度は修繕が続き、今回の停止に至った",
+          "summary": "令和8年度は耐火物の崩落補修と排出機の破損改修（3,726万円増額）が続きました。施設は平成8年使用開始です。",
+          "points": [
+            "令和8年度当初予算のごみ中間処理事業費は8億9,058万7,000円",
+            "令和7年10月時点で稼働29年、寿命は約40年（令和17年頃）が目途"
+          ],
+          "visual": {
+            "image": "/images/issues/c98c787891fd/slide4-aging.jpg",
+            "alt": "耐火物の崩落、排出機の破損、クレーン故障、運転停止の順に並べた時系列図",
+            "stageStyle": "illustration",
+            "motion": {
+              "type": "bottom_stamps",
+              "badges": [
+                {
+                  "text": "R8当初 耐火物の補修",
+                  "tone": "amber"
+                },
+                {
+                  "text": "R8.9補正 3,726万円",
+                  "tone": "amber"
+                },
+                {
+                  "text": "10/31・12/12 クレーン",
+                  "tone": "rose"
+                }
+              ],
+              "caption": "当初予算（ごみ中間処理事業費）は8億9,058万7,000円"
+            }
+          },
+          "sourceLabel": "令和8年2月・9月都市経済常任委員会／令和6年度第1回廃棄物減量等推進審議会"
+        },
+        {
+          "step": 5,
+          "tag": "広域連携",
+          "headline": "1年前に指摘された「受け入れ枠」は協定に未設定",
+          "summary": "令和7年9月定例会で市は「受け入れ枠は協定に定めていない」と答弁。所沢市との共同施設協議は破談、次期方針は未定です。",
+          "points": [
+            "大野勉議員が焼却停止時の対応と、ダイア4市共同のBCP策定を質問",
+            "ダイア4市の相互応援協定は、令和7年2月時点で使用実績なし"
+          ],
+          "visual": {
+            "image": "/images/issues/c98c787891fd/slide5-agreement.jpg",
+            "alt": "4市の連携図と、受け入れ枠が定められていないことを示すイメージ図",
+            "stageStyle": "illustration",
+            "motion": {
+              "type": "callout_overlay",
+              "topBadges": [
+                {
+                  "text": "ダイア4市の相互応援協定",
+                  "style": "outline",
+                  "tone": "navy"
+                }
+              ],
+              "bottomBar": {
+                "style": "split",
+                "left": "受け入れ枠：協定に定めなし",
+                "right": "次期施設の方針は検討中",
+                "rightTone": "amber"
+              }
+            }
+          },
+          "sourceLabel": "令和7年9月定例会（9月19日）／令和7年2月都市経済常任委員会"
+        },
+        {
+          "step": 6,
+          "tag": "これから",
+          "headline": "A号機は1月末頃の復旧見込み、その先は未定",
+          "summary": "A号機の復旧は2027年1月末頃の見込み。B号機の復旧時期や追加費用の総額は未提示で、次期施設の方針も未定です。",
+          "points": [
+            "土曜収集の再開時期は一次資料に未記載（「当面休止」とされている）",
+            "次期施設は建て替えか修繕かの選択が課題と所長が答弁"
+          ],
+          "visual": {
+            "image": "/images/issues/c98c787891fd/slide6-future.jpg",
+            "alt": "復旧までの時間軸と、次期施設の方向が複数に分かれるイメージ図",
+            "stageStyle": "illustration",
+            "motion": {
+              "type": "callout_overlay",
+              "topBadges": [
+                {
+                  "text": "A号機：2027年1月末頃に復旧見込み",
+                  "style": "pill",
+                  "tone": "emerald"
+                }
+              ],
+              "bottomBar": {
+                "style": "note",
+                "text": "B号機の復旧時期・追加費用の総額は未提示",
+                "tone": "amber"
+              }
+            }
+          },
+          "sourceLabel": "入間市公式発表（第2報）／令和8年度第1回廃棄物減量等推進審議会／本編「市民として注目すべきポイント」"
+        }
+      ],
+      "impactSelector": {
+        "title": "あなたの状況を選ぶと影響を確認できます",
+        "description": "※ 土曜収集の再開時期、B号機の復旧時期、追加費用の総額は一次資料に未記載です。",
+        "options": [
+          {
+            "id": "saturday-area",
+            "label": "休止対象地区に住んでいる",
+            "badge": "約3万世帯",
+            "summary": "土曜日の可燃ごみ収集が当面休止となり、火・木の週2回になります。",
+            "detail": "対象は金子地区、藤沢地区、西武地区、宮寺・二本木地区の大部分（宮寺、二本木、高根、駒形富士山、大字狭山台、狭山台1・2・3丁目）です。通常の収集曜日は市公式の「地域別収集日かな検索」で確認できます。土曜日の可燃ごみ以外の集積所での収集は通常どおりです。",
+            "sourceLabel": "入間市公式発表（第2報）／本編「何が起きているのか？」"
+          },
+          {
+            "id": "bulky",
+            "label": "粗大ごみを出したい",
+            "badge": "戸別収集",
+            "summary": "予約済み分のみ収集され、新たな予約の受付は当面停止しています。",
+            "detail": "粗大ごみの戸別収集は新規予約が当面停止です。一方、家庭系ごみ（個人のみ・粗大ごみ含む）のクリーンセンターへの直接持ち込みは通常どおり継続されています。再開時期は一次資料に未記載です。",
+            "sourceLabel": "入間市公式発表（第2報）"
+          },
+          {
+            "id": "bring-in",
+            "label": "クリーンセンターへ持ち込む",
+            "badge": "家庭系は通常",
+            "summary": "家庭系ごみの持ち込みは通常どおり。近隣市の清掃事業所への個人持ち込みはできません。",
+            "detail": "過去の答弁では、土曜午前は平日1日分（約200台前後）が集中し、待ち時間が1時間を超えることもあると報告されています（令和5年12月定例会）。今回の休止で混雑が増えるかどうかは、一次資料に未記載です。",
+            "sourceLabel": "入間市公式発表（第2報）／令和5年12月定例会（12月8日）"
+          },
+          {
+            "id": "business",
+            "label": "事業系ごみを出している",
+            "badge": "受入停止",
+            "summary": "クリーンセンターへの事業系ごみの持ち込みは、受入停止となっています。",
+            "detail": "事業系ごみは受入停止です。再開の見通しや補完策については、本編では議会で確認すべき問いとして残されており、一次資料には示されていません。",
+            "sourceLabel": "入間市公式発表（第2報）／本編「次の議会で確認すべき問い」"
+          }
+        ]
+      },
+      "stances": {
+        "adminLabel": "市の公式発表・答弁（ファクト）",
+        "adminPoints": [
+          "焼却を所沢市・飯能市・狭山市へ委託し、委託先に土曜の家庭ごみ収集がないため土曜の可燃ごみ収集を当面休止（市公式発表 第2報）",
+          "先行修繕するA号機の復旧見込みは2027年1月末頃（市公式発表 第2報）",
+          "鹿山泰隆 環境経済部長：「有事を想定した各種のごみ受入れ許容量、いわゆる受け入れ枠などについては、この協定には定めておりません」（令和7年9月定例会）",
+          "鹿山部長：焼却施設停止時の市民周知は、防災行政無線・SNS・電子媒体に加え、全ての集積所に貼り紙等を行っていきたい（令和7年9月定例会）",
+          "所沢市との協議破談後の方針は、公共施設マネジメント事業計画の第1期中に出す予定（令和7年2月都市経済常任委員会）"
+        ],
+        "criticLabel": "議員・委員の指摘（スタンス）",
+        "criticPoints": [
+          "大野勉 議員：市民は不便さをいつまで我慢すればよいのかを知りたいとして、解決方法とゴールの提示、ダイア4市共同のBCP策定を求めた（令和7年9月定例会）",
+          "長谷川渉 委員：所沢市との協議が破談した経過に触れ、令和7年度中に新たな方針を示す予定があるかを質した（令和7年2月都市経済常任委員会）",
+          "金澤秀信 議員：毎週土曜日や連休明けにクリーンセンター周辺道路を一周するほどの渋滞が起きていると指摘した（令和5年12月定例会）",
+          "岡崎洋志 委員：家庭ごみ有料化の検討を求めた（令和8年度第1回廃棄物減量等推進審議会）"
+        ]
+      },
+      "faqs": [
+        {
+          "q": "自分の地区は土曜の可燃ごみ収集が休止ですか？",
+          "a": "金子地区、藤沢地区、西武地区、宮寺・二本木地区の大部分（宮寺、二本木、高根、駒形富士山、大字狭山台、狭山台1・2・3丁目）が対象で、約3万世帯です。通常の収集曜日は市公式の「地域別収集日かな検索」で確認できます。",
+          "source": "入間市公式発表（第2報）／本編「何が起きているのか？」"
+        },
+        {
+          "q": "不燃ごみや資源ごみの収集は止まりますか？",
+          "a": "不燃ごみ、資源ごみ（プラ・ビン・缶・古布・紙類・有害ごみ等）は通常どおり収集されています。どちらも民間委託で対応しています。",
+          "source": "入間市公式発表（第2報）／本編「ごみ種別ごとの収集・受け入れ対応一覧」"
+        },
+        {
+          "q": "家庭のごみをクリーンセンターへ持ち込めますか？",
+          "a": "家庭系ごみ（個人のみ・粗大ごみ含む）は通常どおり持ち込めます。事業系ごみは受入停止で、近隣市の清掃事業所への個人持ち込みはできません。",
+          "source": "入間市公式発表（第2報）"
+        },
+        {
+          "q": "いつ元に戻りますか？",
+          "a": "先行修繕するA号機の復旧見込みは2027年1月末頃です。土曜収集の再開時期、B号機の復旧時期、追加費用の総額は一次資料に未記載です。",
+          "source": "入間市公式発表（第2報）／本編「市民として注目すべきポイント」"
+        },
+        {
+          "q": "停止への備えは議会で議論されていましたか？",
+          "a": "令和7年9月定例会で大野勉議員が焼却停止時の対応を質問しました。市は、受け入れ枠は協定に定めていないと答弁し、受け入れ条件を整理して計画策定の必要性を確認していく段階だと述べました。",
+          "source": "令和7年9月定例会（9月19日・05号）"
+        }
+      ],
+      "primaryDocsCta": {
+        "label": "市公式の運転停止のお知らせ（第2報）を見る",
+        "url": "https://www.city.iruma.saitama.jp/soshiki/sogocleancenter/gomi/oshirase/15518.html",
+        "note": "最新の収集状況・再開見込みは市公式ページで確認してください。"
+      }
+    }
   },
   {
     "id": "0a2b5f7781a4",
