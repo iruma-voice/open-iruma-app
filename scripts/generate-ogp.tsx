@@ -427,6 +427,19 @@ const CURATED_ISSUES: Record<string, CuratedOgpItem> = {
     impact: '県水値上げ・管路更新費・改定案の審議全記録',
     theme: 'archive',
   },
+  'c98c787891fd': {
+    category: '生活インフラ・ごみ処理',
+    lines: ['総合クリーンセンター停止と', '土曜「可燃ごみ」収集休止'],
+    impact: '約3万世帯が週2回へ・2027年1月末復旧見込',
+    theme: 'safety',
+    customIcon: SvgBuilding,
+  },
+  '0a2b5f7781a4': {
+    category: '一次資料・議事録アーカイブ',
+    lines: ['総合クリーンセンター停止', '情報収集・議事録アーカイブ'],
+    impact: '公式発表第2報・議会8会議・審議会6資料を収録',
+    theme: 'archive',
+  },
 
   // --- 財政の逼迫 ---
   '037b5ba67b5e': {
