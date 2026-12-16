@@ -2968,7 +2968,7 @@
           ],
           "visual": {
             "image": "/images/issues/c98c787891fd/slide1-crane.jpg",
-            "alt": "ごみクレーン2台が停止し、焼却炉が止まっているイメージ図",
+            "alt": "ごみピットの上で停止した2台のクレーンに赤い警告灯が点き、作業員が見上げているイラスト",
             "stageStyle": "illustration",
             "motion": {
               "type": "bottom_stamps",
@@ -3002,7 +3002,7 @@
           ],
           "visual": {
             "image": "/images/issues/c98c787891fd/slide2-outsource.jpg",
-            "alt": "入間市から近隣3市へ焼却を委託し、土曜の収集がなくなるイメージ図",
+            "alt": "集積所のごみ袋の前で住民が立ち止まり、収集車が遠くの3つの焼却施設へ向かうイラスト",
             "stageStyle": "illustration",
             "motion": {
               "type": "shrink_bar",
@@ -3033,7 +3033,7 @@
           ],
           "visual": {
             "image": "/images/issues/c98c787891fd/slide3-types.jpg",
-            "alt": "ごみ種別ごとの対応を信号の色で分けたカード図",
+            "alt": "資源ごみを出す住民、受付停止中の粗大ごみ、受入停止の事業系ごみを3区分で描いたイラスト",
             "stageStyle": "illustration",
             "motion": {
               "type": "callout_overlay",
@@ -3070,7 +3070,7 @@
           ],
           "visual": {
             "image": "/images/issues/c98c787891fd/slide4-aging.jpg",
-            "alt": "耐火物の崩落、排出機の破損、クレーン故障、運転停止の順に並べた時系列図",
+            "alt": "炉内の耐火物が崩れ、排出コンベヤが破損し、技術者が点検している老朽化した焼却施設の断面図",
             "stageStyle": "illustration",
             "motion": {
               "type": "bottom_stamps",
@@ -3104,7 +3104,7 @@
           ],
           "visual": {
             "image": "/images/issues/c98c787891fd/slide5-agreement.jpg",
-            "alt": "4市の連携図と、受け入れ枠が定められていないことを示すイメージ図",
+            "alt": "職員4人が、受け入れ枠が空欄の書類と破れた共同施設の設計図を前に困っているイラスト",
             "stageStyle": "illustration",
             "motion": {
               "type": "callout_overlay",
@@ -3136,7 +3136,7 @@
           ],
           "visual": {
             "image": "/images/issues/c98c787891fd/slide6-future.jpg",
-            "alt": "復旧までの時間軸と、次期施設の方向が複数に分かれるイメージ図",
+            "alt": "作業員がクレーンを修繕し、市民が次期施設の分かれ道で考え込んでいるイラスト",
             "stageStyle": "illustration",
             "motion": {
               "type": "callout_overlay",
