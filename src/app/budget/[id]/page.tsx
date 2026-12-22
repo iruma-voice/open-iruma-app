@@ -5,7 +5,7 @@ import { notFound } from 'next/navigation';
 import AnchorNav from '../../../components/AnchorNav';
 import MarkdownRenderer from '../../../components/MarkdownRenderer';
 import { Metadata } from 'next';
-import { extractDescription } from '../../../lib/metadata';
+import { extractDescription, isArchiveBudget } from '../../../lib/metadata';
 
 export async function generateStaticParams() {
   const dataPath = path.join(process.cwd(), 'src/data/budget_data.json');
@@ -29,12 +29,19 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   if (!budget) return {};
 
   const description = extractDescription(budget.content) || budget.title;
+  const isArchive = isArchiveBudget(budget);
   const dynamicImagePath = path.join(process.cwd(), 'public', 'images', 'ogp', `budget-${resolvedParams.id}.png`);
   const imageUrl = fs.existsSync(dynamicImagePath) ? `/images/ogp/budget-${resolvedParams.id}.png` : '/images/ogp/budget.png';
 
   return {
     title: budget.title,
     description,
+    alternates: {
+      canonical: `/budget/${resolvedParams.id}`,
+    },
+    robots: isArchive
+      ? { index: false, follow: true }
+      : { index: true, follow: true },
     openGraph: {
       title: `${budget.title} | いるまオープン議会`,
       description,

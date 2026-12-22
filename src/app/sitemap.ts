@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { MetadataRoute } from 'next';
-import { isArchiveIssue } from '../lib/metadata';
+import { isArchiveBudget, isArchiveIssue } from '../lib/metadata';
 
 interface ContentItem {
   id: string;
@@ -9,6 +9,7 @@ interface ContentItem {
   date?: string;
   updated?: string;
   status?: string;
+  tags?: string[];
 }
 
 interface ReportCardsData {
@@ -37,23 +38,25 @@ function readJsonSafe<T>(fileName: string, fallback: T): T {
   }
 }
 
+// ビルド時刻（new Date()）を使うと未更新ページまで毎回更新通知されるため明示定数で管理する
+const STATIC_LAST_MODIFIED = new Date('2026-12-22');
+const REPORT_CARDS_LAST_MODIFIED = new Date('2026-12-07');
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://open-iruma-app.vercel.app';
-  const now = new Date();
 
   const staticRoutes: MetadataRoute.Sitemap = [
-    { url: `${baseUrl}/`, lastModified: now, changeFrequency: 'daily', priority: 1 },
-    { url: `${baseUrl}/overview`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
-    { url: `${baseUrl}/overview/visual`, lastModified: now, changeFrequency: 'weekly', priority: 0.95 },
-    { url: `${baseUrl}/about`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${baseUrl}/issues`, lastModified: now, changeFrequency: 'daily', priority: 0.9 },
-    { url: `${baseUrl}/budget`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${baseUrl}/budget/guide`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${baseUrl}/budget/trends`, lastModified: now, changeFrequency: 'monthly', priority: 0.75 },
-    { url: `${baseUrl}/report-cards`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
-    { url: `${baseUrl}/news`, lastModified: now, changeFrequency: 'weekly', priority: 0.75 },
-    { url: `${baseUrl}/proposals`, lastModified: now, changeFrequency: 'weekly', priority: 0.75 },
-    { url: `${baseUrl}/sawakai`, lastModified: now, changeFrequency: 'weekly', priority: 0.75 },
+    { url: `${baseUrl}/`, lastModified: STATIC_LAST_MODIFIED, changeFrequency: 'daily', priority: 1 },
+    { url: `${baseUrl}/overview`, lastModified: STATIC_LAST_MODIFIED, changeFrequency: 'weekly', priority: 0.9 },
+    { url: `${baseUrl}/overview/visual`, lastModified: STATIC_LAST_MODIFIED, changeFrequency: 'weekly', priority: 0.95 },
+    { url: `${baseUrl}/about`, lastModified: STATIC_LAST_MODIFIED, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${baseUrl}/budget`, lastModified: STATIC_LAST_MODIFIED, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${baseUrl}/budget/guide`, lastModified: STATIC_LAST_MODIFIED, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${baseUrl}/budget/trends`, lastModified: STATIC_LAST_MODIFIED, changeFrequency: 'monthly', priority: 0.75 },
+    { url: `${baseUrl}/report-cards`, lastModified: REPORT_CARDS_LAST_MODIFIED, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${baseUrl}/news`, lastModified: STATIC_LAST_MODIFIED, changeFrequency: 'weekly', priority: 0.75 },
+    { url: `${baseUrl}/proposals`, lastModified: STATIC_LAST_MODIFIED, changeFrequency: 'weekly', priority: 0.75 },
+    { url: `${baseUrl}/sawakai`, lastModified: STATIC_LAST_MODIFIED, changeFrequency: 'weekly', priority: 0.75 },
   ];
 
   // 1. 地域課題本編（アーカイブ・未公開を除外）
@@ -67,10 +70,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.85,
     }));
 
-  // 2. 予算・決算記事（公開分のみ）
+  // 2. 予算・決算記事（公開分かつ情報収集アーカイブ以外のみ）
   const budgets = readJsonSafe<ContentItem[]>('budget_data.json', []);
   const budgetRoutes: MetadataRoute.Sitemap = budgets
-    .filter((item) => item.id && item.status === 'published')
+    .filter((item) => item.id && !isArchiveBudget(item))
     .map((item) => ({
       url: `${baseUrl}/budget/${item.id}`,
       lastModified: parseValidDate(item.updated || item.date),
@@ -95,7 +98,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     .filter((member) => Boolean(member.id))
     .map((member) => ({
       url: `${baseUrl}/report-cards/${member.id}`,
-      lastModified: now,
+      lastModified: REPORT_CARDS_LAST_MODIFIED,
       changeFrequency: 'monthly',
       priority: 0.75,
     }));

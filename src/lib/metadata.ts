@@ -11,6 +11,21 @@ export function isArchiveIssue(issue: { status?: string; title?: string }): bool
 }
 
 /**
+ * 予算・決算のアーカイブ・情報収集用ページかどうかを判定する。
+ * status が published 以外、タイトルにアーカイブ系語句を含む、または情報収集タグを持つ場合は true を返す。
+ */
+export function isArchiveBudget(budget: { status?: string; title?: string; tags?: string[] }): boolean {
+  if (budget.status && budget.status !== 'published') {
+    return true;
+  }
+  const title = budget.title || '';
+  if (/(情報収集|情報ページ|事前調査資料|アーカイブ)/.test(title)) {
+    return true;
+  }
+  return (budget.tags || []).some((t) => t.includes('情報収集'));
+}
+
+/**
  * Markdown や埋め込み HTML タグを除去し、検索スニペット用のプレーンテキストへ整形する。
  */
 function cleanMarkdownText(raw: string): string {
