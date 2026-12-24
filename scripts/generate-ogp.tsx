@@ -997,12 +997,421 @@ async function generateTopOgpImage(
   return pngBuffer;
 }
 
+// 市長公約検証LP専用OGP（一般市民向け：87.1点と暮らしの実感の対比＋右カラムスコアカード）
+async function generatePledgesLpOgpImage(filename: string): Promise<Buffer> {
+  const element = (
+    <div
+      style={{
+        display: 'flex',
+        width: '1200px',
+        height: '630px',
+        backgroundColor: '#FAF7F0',
+        fontFamily: '"Zen Maru Gothic"',
+        position: 'relative',
+        overflow: 'hidden',
+      }}
+    >
+      {/* 背景オーブ（Satori互換SVG） */}
+      <svg
+        width="1200"
+        height="630"
+        viewBox="0 0 1200 630"
+        style={{ position: 'absolute', top: 0, left: 0 }}
+      >
+        <defs>
+          <radialGradient id="plOrb1" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#D97706" stopOpacity="0.16" />
+            <stop offset="100%" stopColor="#D97706" stopOpacity="0" />
+          </radialGradient>
+          <radialGradient id="plOrb2" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#1E3A5F" stopOpacity="0.12" />
+            <stop offset="100%" stopColor="#1E3A5F" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+        <circle cx="1050" cy="110" r="360" fill="url(#plOrb1)" />
+        <circle cx="120" cy="540" r="340" fill="url(#plOrb2)" />
+      </svg>
+
+      {/* 上部アクセントバー */}
+      <div
+        style={{
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          width: '1200px',
+          height: '12px',
+          display: 'flex',
+        }}
+      >
+        <div style={{ width: '780px', height: '12px', backgroundColor: '#1E3A5F' }} />
+        <div style={{ width: '420px', height: '12px', backgroundColor: '#D97706' }} />
+      </div>
+
+      {/* メイン2カラム */}
+      <div
+        style={{
+          display: 'flex',
+          flexDirection: 'row',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          width: '1200px',
+          height: '630px',
+          padding: '44px 52px 36px 56px',
+          position: 'relative',
+        }}
+      >
+        {/* 左カラム：強い問いかけコピー＋生活実感バッジ */}
+        <div
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            width: '655px',
+            justifyContent: 'space-between',
+            height: '520px',
+          }}
+        >
+          {/* サイト＆企画ラベル */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+            <div
+              style={{
+                display: 'flex',
+                backgroundColor: '#1E3A5F',
+                color: '#FFFFFF',
+                fontSize: '21px',
+                fontWeight: 700,
+                padding: '7px 18px',
+                borderRadius: '999px',
+              }}
+            >
+              いるまオープン議会
+            </div>
+            <div
+              style={{
+                display: 'flex',
+                backgroundColor: '#FEF3C7',
+                color: '#92400E',
+                border: '2px solid #F59E0B',
+                fontSize: '20px',
+                fontWeight: 700,
+                padding: '5px 16px',
+                borderRadius: '999px',
+              }}
+            >
+              一次資料で検証
+            </div>
+          </div>
+
+          {/* 主語＋メインキャッチ */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+            <div
+              style={{
+                fontSize: '27px',
+                color: '#334155',
+                fontWeight: 700,
+              }}
+            >
+              入間市長・杉島理一郎氏の公約
+            </div>
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'baseline',
+                fontSize: '56px',
+                fontWeight: 700,
+                color: '#0F172A',
+                lineHeight: 1.15,
+              }}
+            >
+              <span>自己評価「</span>
+              <span style={{ color: '#B45309', fontSize: '64px' }}>87.1点</span>
+              <span>」</span>
+            </div>
+            <div
+              style={{
+                fontSize: '54px',
+                fontWeight: 700,
+                color: '#0F172A',
+                lineHeight: 1.2,
+              }}
+            >
+              あなたの暮らしも
+            </div>
+            <div
+              style={{
+                fontSize: '54px',
+                fontWeight: 700,
+                color: '#1E3A5F',
+                lineHeight: 1.2,
+              }}
+            >
+              87点ですか？
+            </div>
+          </div>
+
+          {/* 生活実感の3ファクト＋誘導1行 */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+            <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+              <div
+                style={{
+                  display: 'flex',
+                  backgroundColor: '#FEE2E2',
+                  border: '2px solid #DC2626',
+                  color: '#991B1B',
+                  fontSize: '21px',
+                  fontWeight: 700,
+                  padding: '6px 14px',
+                  borderRadius: '10px',
+                }}
+              >
+                水道 +35%
+              </div>
+              <div
+                style={{
+                  display: 'flex',
+                  backgroundColor: '#FEF3C7',
+                  border: '2px solid #D97706',
+                  color: '#92400E',
+                  fontSize: '21px',
+                  fontWeight: 700,
+                  padding: '6px 14px',
+                  borderRadius: '10px',
+                }}
+              >
+                待機児童 76人
+              </div>
+              <div
+                style={{
+                  display: 'flex',
+                  backgroundColor: '#E2E8F0',
+                  border: '2px solid #1E3A5F',
+                  color: '#1E3A5F',
+                  fontSize: '21px',
+                  fontWeight: 700,
+                  padding: '6px 14px',
+                  borderRadius: '10px',
+                }}
+              >
+                4分館廃止へ
+              </div>
+            </div>
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '8px',
+                fontSize: '22px',
+                color: '#475569',
+                fontWeight: 700,
+              }}
+            >
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="#D97706">
+                <polygon points="3,2 14,8 3,14" />
+              </svg>
+              <span>全8枚の紙芝居・公式PDFと議事録で90秒チェック</span>
+            </div>
+          </div>
+        </div>
+
+        {/* 右カラム：87.1点のカラクリを一目で示す報道スコアカード */}
+        <div
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            width: '415px',
+            height: '520px',
+            backgroundColor: '#FFFFFF',
+            borderRadius: '24px',
+            border: '3px solid #1E3A5F',
+            overflow: 'hidden',
+            boxShadow: '0 14px 28px rgba(30, 58, 95, 0.10)',
+          }}
+        >
+          {/* カード上帯 */}
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              backgroundColor: '#1E3A5F',
+              color: '#FFFFFF',
+              fontSize: '22px',
+              fontWeight: 700,
+              padding: '14px 16px',
+            }}
+          >
+            公文書で見えた「3つのズレ」
+          </div>
+
+          {/* 87.1点バー */}
+          <div
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              padding: '20px 24px 16px 24px',
+              backgroundColor: '#F8FAFC',
+              borderBottom: '2px solid #E2E8F0',
+            }}
+          >
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'baseline',
+                justifyContent: 'space-between',
+                marginBottom: '10px',
+              }}
+            >
+              <span style={{ fontSize: '20px', color: '#475569', fontWeight: 700 }}>
+                1期目 自己評価
+              </span>
+              <div style={{ display: 'flex', alignItems: 'baseline', gap: '4px' }}>
+                <span style={{ fontSize: '46px', color: '#B45309', fontWeight: 700, lineHeight: 1 }}>
+                  87.1
+                </span>
+                <span style={{ fontSize: '22px', color: '#64748B', fontWeight: 700 }}>
+                  点 / 100
+                </span>
+              </div>
+            </div>
+            {/* 分解バー */}
+            <div
+              style={{
+                display: 'flex',
+                width: '362px',
+                height: '22px',
+                backgroundColor: '#E2E8F0',
+                borderRadius: '999px',
+                overflow: 'hidden',
+              }}
+            >
+              <div style={{ width: '80px', height: '22px', backgroundColor: '#DC2626' }} />
+              <div style={{ width: '36px', height: '22px', backgroundColor: '#D97706' }} />
+              <div style={{ width: '199px', height: '22px', backgroundColor: '#1E3A5F' }} />
+            </div>
+          </div>
+
+          {/* 3つの核心ファクト */}
+          <div
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              padding: '18px 22px',
+              gap: '14px',
+              flex: 1,
+              justifyContent: 'center',
+            }}
+          >
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '14px',
+                backgroundColor: '#FFFBEB',
+                border: '2px solid #F59E0B',
+                borderRadius: '14px',
+                padding: '12px 16px',
+              }}
+            >
+              <div style={{ fontSize: '32px', color: '#B45309', fontWeight: 700, width: '108px' }}>
+                76.4%
+              </div>
+              <div style={{ display: 'flex', flexDirection: 'column', fontSize: '19px', color: '#1E293B', fontWeight: 700, lineHeight: 1.25 }}>
+                <span>暮らしの成果でなく</span>
+                <span>「作業のみ」で完了</span>
+              </div>
+            </div>
+
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '14px',
+                backgroundColor: '#FEF2F2',
+                border: '2px solid #EF4444',
+                borderRadius: '14px',
+                padding: '12px 16px',
+              }}
+            >
+              <div style={{ fontSize: '32px', color: '#DC2626', fontWeight: 700, width: '108px' }}>
+                22点分
+              </div>
+              <div style={{ display: 'flex', flexDirection: 'column', fontSize: '19px', color: '#1E293B', fontWeight: 700, lineHeight: 1.25 }}>
+                <span>同じ9本の条例を</span>
+                <span>2枠で二重カウント</span>
+              </div>
+            </div>
+
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '14px',
+                backgroundColor: '#F1F5F9',
+                border: '2px solid #475569',
+                borderRadius: '14px',
+                padding: '12px 16px',
+              }}
+            >
+              <div style={{ fontSize: '32px', color: '#1E3A5F', fontWeight: 700, width: '108px' }}>
+                75%
+              </div>
+              <div style={{ display: 'flex', flexDirection: 'column', fontSize: '19px', color: '#1E293B', fontWeight: 700, lineHeight: 1.25 }}>
+                <span>未完了15件が</span>
+                <span>2期目公約から消滅</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+
+  const svg = await satori(element, {
+    width: 1200,
+    height: 630,
+    fonts: [
+      {
+        name: 'Zen Maru Gothic',
+        data: fontData,
+        weight: 700,
+        style: 'normal',
+      },
+    ],
+  });
+
+  const resvg = new Resvg(svg, {
+    fitTo: { mode: 'width', value: 1200 },
+  });
+
+  const pngBuffer = resvg.render().asPng();
+  if (!fs.existsSync(OGP_DIR)) {
+    fs.mkdirSync(OGP_DIR, { recursive: true });
+  }
+  const outPath = path.join(OGP_DIR, filename);
+  fs.writeFileSync(outPath, pngBuffer);
+  return pngBuffer;
+}
+
 // ============================================================================
 // メイン実行処理
 // ============================================================================
 
 async function main() {
+  const onlyPledges = process.argv.includes('--only-pledges');
   let count = 0;
+
+  // 市長公約検証セクション専用OGP（LP＋DB）
+  console.log('Generating Pledges LP & Database OGP images...');
+  await generatePledgesLpOgpImage('pledges.png');
+  await generateTopOgpImage(
+    'pledges-database.png',
+    '市長公約 全87項目\n一次資料データベース',
+    '1期目72項目＋2期目15項目・詳細レポート14本'
+  );
+  count += 2;
+  if (onlyPledges) {
+    console.log(`✅ Done! Generated ${count} Pledges OGP images.`);
+    return;
+  }
 
   // 1. トップ・各セクションインデックス用OGP画像（9種 + ogp-default.png上書き）
   console.log('1. Generating Top and Section Index OGP images...');

@@ -30,7 +30,13 @@ export async function generateMetadata({
       title: `${report.title} | 市長公約の検証`,
       description: report.summary,
       type: 'article',
-      images: [{ url: '/images/ogp/top.png', width: 1200, height: 630 }],
+      images: [{ url: '/images/ogp/pledges-database.png', width: 1200, height: 630 }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${report.title} | 市長公約の検証`,
+      description: report.summary,
+      images: ['/images/ogp/pledges-database.png'],
     },
   };
 }

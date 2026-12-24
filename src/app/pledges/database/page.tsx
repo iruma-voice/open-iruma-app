@@ -18,7 +18,14 @@ export const metadata: Metadata = {
     description:
       '全87項目の公式記載と検証ファクト、14本の詳細分析レポートを検索・フィルタできる専門層向けデータベース。',
     type: 'website',
-    images: [{ url: '/images/ogp/top.png', width: 1200, height: 630 }],
+    images: [{ url: '/images/ogp/pledges-database.png', width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: '市長公約 全87項目データベース・詳細レポート | いるまオープン議会',
+    description:
+      '1期目72項目＋2期目15項目の公式記載・検証ファクト・詳細レポート14本を検索できる一次資料データベース。',
+    images: ['/images/ogp/pledges-database.png'],
   },
 };
 

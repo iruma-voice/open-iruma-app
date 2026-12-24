@@ -17,7 +17,14 @@ export const metadata: Metadata = {
     description:
       '公式PDF原本と議会資料から見えた、子育て・家計の実態と「87.1点」のズレを全8枚の紙芝居と図解で公開。全87項目データベース・詳細レポート14本も収録。',
     type: 'website',
-    images: [{ url: '/images/ogp/top.png', width: 1200, height: 630 }],
+    images: [{ url: '/images/ogp/pledges.png', width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: '入間市長・杉島理一郎氏の公約「87.1点」を一次資料で検証',
+    description:
+      '水道+35%・待機児童76人・4分館廃止へ。自己評価「87.1点」と暮らしの実感のズレを全8枚の紙芝居と公文書で検証します。',
+    images: ['/images/ogp/pledges.png'],
   },
 };
 
