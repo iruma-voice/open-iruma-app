@@ -24,7 +24,7 @@ import type { PledgesData } from '../../types/pledges';
 import type { EasyViewSlide } from '../../types/issue-easy-view';
 import IssueSwipeDeck from '../issues/IssueSwipeDeck';
 
-// 紙芝居 全8枚（子育て・生活実感ベース＋公式PDF実物スクショ4枚＋フラット図解4枚）
+// 紙芝居 全8枚（報道紙面ライト系イラスト＋汎用モーション注釈／公式PDFは「原本拡大」に格納）
 const PLEDGE_STORY_SLIDES: EasyViewSlide[] = [
   {
     step: 1,
@@ -37,15 +37,6 @@ const PLEDGE_STORY_SLIDES: EasyViewSlide[] = [
       image: '/images/pledges/slide-01-self-eval.jpg',
       alt: '入間市公式PDF「市長公約【1期目】自己評価（令和6年6月3日・入間市長 杉島理一郎）」表紙と87.1点表',
       stageStyle: 'document',
-      motion: {
-        type: 'doc_highlight',
-        aspectRatio: '960 / 679',
-        bottomCallout: '① 87.1点 ／ ② 市長自身の自己評価（※枠・番号追記）',
-        highlightRects: [
-          { topPct: 78, leftPct: 85, widthPct: 12, heightPct: 8, badge: '1', bordered: true },
-          { topPct: 82, leftPct: 29, widthPct: 21, heightPct: 7, badge: '2', bordered: true },
-        ],
-      },
     },
     doc: {
       image: '/images/pledges/slide-01-self-eval.jpg',
@@ -67,8 +58,17 @@ const PLEDGE_STORY_SLIDES: EasyViewSlide[] = [
     ],
     visual: {
       image: '/images/pledges/slide-02-life-contrast.jpg',
-      alt: '進む大型事業・広報投資と、同時進行する家計負担増・施設縮小の対比図',
+      alt: '大型事業（新庁舎・公園）と、家計負担・身近な施設縮小（水道・財布・地区センター）が傾いた天秤に乗るイラスト',
       stageStyle: 'illustration',
+      motion: {
+        type: 'bottom_stamps',
+        badges: [
+          { text: '水道 +35%', tone: 'rose' },
+          { text: '下水道 +33%', tone: 'amber' },
+          { text: '4分館廃止へ', tone: 'navy' },
+        ],
+        caption: '新庁舎129億円が進む裏で身近な負担増',
+      },
     },
     sourceLabel:
       '入間市予算書・議会可決議案・R7.11待機児童市公表資料',
@@ -81,17 +81,17 @@ const PLEDGE_STORY_SLIDES: EasyViewSlide[] = [
       '入園できなかった「保留児童」は161人（R7.11時点）。さらにR4補助金適正化の実質削減額（1,607万円）の73.5%は「三世代同居・近居支援」の凍結でした。',
     ],
     visual: {
-      image: '/images/pledges/slide-03-taiki-pdf.jpg',
-      alt: '入間市公式PDF「政策宣言の進捗（R6.4）」p.5より「①潜在待機児童も含めた待機児童対策の推進（B実施中・2点）」の無加工抜粋',
-      stageStyle: 'document',
+      image: '/images/pledges/slide-03-taiki-illust.jpg',
+      alt: '閉じた保育園の門の前でベビーカーを押して待つ親子たちのイラスト',
+      stageStyle: 'illustration',
       motion: {
-        type: 'doc_highlight',
-        aspectRatio: '960 / 183',
-        bottomCallout: '実態：待機児童76人（保留161人）／三世代支援73.5%削減',
-        highlightRects: [
-          { topPct: 26, leftPct: 50, widthPct: 34, heightPct: 24, badge: '1', bordered: true },
-          { topPct: 44, leftPct: 85, widthPct: 12, heightPct: 24, badge: '2', bordered: true },
-        ],
+        type: 'callout_overlay',
+        bottomBar: {
+          style: 'split',
+          left: '待機児童 76人（保留161人）',
+          right: '三世代支援 73.5%削減',
+          rightTone: 'rose',
+        },
       },
     },
     doc: {
@@ -99,7 +99,7 @@ const PLEDGE_STORY_SLIDES: EasyViewSlide[] = [
       shortTitle: '政策進捗p.5：待機児童対策',
       title: '政策宣言の進捗（令和6年4月現在・p.5抜粋）：①潜在待機児童も含めた待機児童対策の推進',
       source: '入間市公式PDF（kouyaku-shinchoku-seisaku-R0604.pdf）p.5',
-      note: '①保育ステーション設置を見送り方針転換した記載、②評価は「B 実施中・2点」。待機児童数の推移は記載されていません（※枠・番号は編集部追加）。',
+      note: '保育ステーション設置を見送り方針転換した記載があり、評価は「B 実施中・2点」。待機児童数の推移は記載されていません。',
       orientation: 'landscape',
     },
     sourceLabel:
@@ -113,17 +113,17 @@ const PLEDGE_STORY_SLIDES: EasyViewSlide[] = [
       '市内248公園ある中、計画策定と新光中央公園すべり台1基設置等で「A完了（5点）」、全体の更新実績は記載なし。2期目の給食費「トリガー条項」も自動発動基準が未確認で、中学校もR9.2以降は全額保護者負担の見込みです。',
     ],
     visual: {
-      image: '/images/pledges/slide-04-park-pdf.jpg',
-      alt: '入間市公式PDF「政策宣言の進捗（R6.4）」p.5より「②公園遊具の改修・充実（A完了・5点）」の無加工抜粋',
-      stageStyle: 'document',
+      image: '/images/pledges/slide-04-park-illust.jpg',
+      alt: 'すべり台1基だけが建つ静かな公園と学校給食トレイを描いたイラスト',
+      stageStyle: 'illustration',
       motion: {
-        type: 'doc_highlight',
-        aspectRatio: '960 / 169',
-        bottomCallout: '① すべり台1基等で ② A完了（5点）｜給食費は期間限定',
-        highlightRects: [
-          { topPct: 74, leftPct: 50, widthPct: 26, heightPct: 14, badge: '1', bordered: true },
-          { topPct: 46, leftPct: 85, widthPct: 12, heightPct: 22, badge: '2', bordered: true },
-        ],
+        type: 'callout_overlay',
+        bottomBar: {
+          style: 'split',
+          left: 'すべり台1基等で「5点」',
+          right: '給食費は期間限定',
+          rightTone: 'amber',
+        },
       },
     },
     doc: {
@@ -131,7 +131,7 @@ const PLEDGE_STORY_SLIDES: EasyViewSlide[] = [
       shortTitle: '政策進捗p.5：公園遊具の充実',
       title: '政策宣言の進捗（令和6年4月現在・p.5抜粋）：②公園遊具の改修・充実',
       source: '入間市公式PDF（kouyaku-shinchoku-seisaku-R0604.pdf）p.5',
-      note: '①長寿命化計画策定・点検・新光中央公園すべり台設置等を記載し、②「A 完了・5点」と判定。市内248公園の計画的更新はR6年度より開始（R6.12答弁）（※枠・番号は編集部追加）。',
+      note: '長寿命化計画策定・点検・新光中央公園すべり台設置等を記載し「A 完了・5点」と判定。市内248公園の計画的更新はR6年度より開始（R6.12答弁）。',
       orientation: 'landscape',
     },
     sourceLabel:
@@ -146,8 +146,19 @@ const PLEDGE_STORY_SLIDES: EasyViewSlide[] = [
     ],
     visual: {
       image: '/images/pledges/slide-03-process-vs-outcome.jpg',
-      alt: '全72項目のうち76.4%が手続き・作業のみで評価されていることを示す図解と補足事例3件',
+      alt: 'チェック印のついた書類束・ハンコと、暮らしの家・家族が分断されているイラスト',
       stageStyle: 'illustration',
+      motion: {
+        type: 'metric_donut',
+        percent: 76.4,
+        valueText: '76.4%',
+        label: '作業のみで判定',
+        tone: 'amber',
+        bottomPill: {
+          text: '空き家成約0件で4点・条例未制定で5点',
+          tone: 'navy',
+        },
+      },
     },
     sourceLabel:
       '入間市公式PDF「1期目公約進捗（R6.4）」・開示資料・決算書・議会答弁の全72項目精査',
@@ -161,8 +172,25 @@ const PLEDGE_STORY_SLIDES: EasyViewSlide[] = [
     ],
     visual: {
       image: '/images/pledges/slide-06-score-structure.jpg',
-      alt: '87.1点の内訳分解図：同じ9条例の二重計上約20点分、訪問回数10点分、その他の政策57.1点',
+      alt: '1つの条例が2枠に二重カウントされる図と、政策の箱より2.5倍大きい祭り提灯の箱のイラスト',
       stageStyle: 'illustration',
+      motion: {
+        type: 'compare_bars',
+        bars: [
+          {
+            label: '同じ9条例の二重カウント',
+            valueText: '満点中22点分',
+            widthPct: 88,
+            tone: 'rose',
+          },
+          {
+            label: '祭り等含む訪問の配点',
+            valueText: '政策の2.5倍',
+            widthPct: 75,
+            tone: 'amber',
+          },
+        ],
+      },
     },
     sourceLabel:
       '入間市公式PDF「市長公約【1期目】自己評価」p.1-2／情報公開開示文書（№121）',
@@ -175,16 +203,23 @@ const PLEDGE_STORY_SLIDES: EasyViewSlide[] = [
       '「待機児童対策」「子どもの遊び場づくり条例」「小中学校フッ素洗口」など未完了15件が個別公約から脱落（欄外に1行のみ）。2期目は全15項目へ縮小し、A〜D評価や点数列そのものも廃止されました。',
     ],
     visual: {
-      image: '/images/pledges/slide-07-term2-pdf.jpg',
-      alt: '入間市公式PDF「杉島市長公約 2期目 市政改革3本柱 取組状況（令和8年4月1日現在）」上部および最下部注記の抜粋',
-      stageStyle: 'document',
+      image: '/images/pledges/slide-07-term2-illust.jpg',
+      alt: '多くの公約ファイルが段ボール箱へ片付けられ、机には数冊しか残っていないイラスト',
+      stageStyle: 'illustration',
       motion: {
-        type: 'doc_highlight',
-        aspectRatio: '960 / 343',
-        bottomCallout: '① 欄外1行のみで未完了15件が脱落・点数評価も廃止',
-        highlightRects: [
-          { topPct: 85, leftPct: 3, widthPct: 64, heightPct: 10, badge: '1', bordered: true },
-        ],
+        type: 'shrink_bar',
+        topRow: {
+          left: '1期目の公約数',
+          right: '72項目（点数評価あり）',
+          rightTone: 'navy',
+        },
+        barLabelLeft: '2期目公約（点数評価廃止）',
+        barLabelRight: '15項目（未完了75%脱落）',
+        barRightTone: 'rose',
+        fromPct: 100,
+        toPct: 21,
+        barTone: 'rose',
+        trackTone: 'slate',
       },
     },
     doc: {
@@ -192,7 +227,7 @@ const PLEDGE_STORY_SLIDES: EasyViewSlide[] = [
       shortTitle: '2期目 進捗表（R8.4）抜粋',
       title: '杉島市長公約 2期目 市政改革3本柱 取組状況（令和8年4月1日現在・p.1抜粋）',
       source: '入間市公式PDF（Kouyaku_2_20260401.pdf）p.1',
-      note: 'A〜Dの評価欄や点数列はなくなり、①最下部に「※1期目の市長公約は、2期目においては総合計画に基づく各種施策として継続して取り組んでおります。」と1行のみ記載されています（※枠・番号は編集部追加）。',
+      note: 'A〜Dの評価欄や点数列はなくなり、最下部に「※1期目の市長公約は、2期目においては総合計画に基づく各種施策として継続して取り組んでおります。」と1行のみ記載されています。',
       orientation: 'landscape',
     },
     sourceLabel:
@@ -201,14 +236,22 @@ const PLEDGE_STORY_SLIDES: EasyViewSlide[] = [
   {
     step: 8,
     tag: '締め・問い',
-    headline: '子育てや家計の「実感」と、市長の「87.1点」。あなたはどう感じますか？',
+    headline: '子育てや家計の「実感」と、市長の「87.1点」。あなたはどう見ますか？',
     points: [
-      '値上げや施設見直しを「財政再建のため」と見るか「負担増」と見るか。下に「4つの構造的な問題（図解）」と全87項目の一次資料データベースをすべて公開しています。',
+      '水道値上げや4分館廃止を「将来のため」と見るか「負担増」と見るか。下に「87.1点の4つの構造的な問題」と全87項目の公文書データベースをすべて公開しています。',
     ],
     visual: {
       image: '/images/pledges/slide-08-closing.jpg',
-      alt: '公文書で確かめた3つの事実（76.4%・22点分・75%）と下部図解解説・全87項目DBへの案内',
+      alt: '子育て世代と高齢の市民がテーブルで書類・財布・家のアイコンを前に穏やかに話し合うイラスト',
       stageStyle: 'illustration',
+      motion: {
+        type: 'callout_overlay',
+        bottomBar: {
+          style: 'note',
+          text: '全87項目の公文書を下に公開しています',
+          tone: 'navy',
+        },
+      },
     },
     sourceLabel:
       'いるまオープン議会 市長公約検証プロジェクト（一次資料ベース）',
