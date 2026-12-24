@@ -15,6 +15,7 @@ import {
   BookOpen,
 } from 'lucide-react';
 import type { CarryoverStatus, PledgeItem, PledgeReport, PledgesData } from '../../types/pledges';
+import PledgesSummaryVisuals from './PledgesSummaryVisuals';
 
 type ActiveTab = 'term1' | 'handover' | 'term2';
 
@@ -202,7 +203,7 @@ export default function PledgesPortalClient({ data }: { data: PledgesData }) {
               className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-[11px] font-bold transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
-              <span>2分でわかる解説へ</span>
+              <span>紙芝居（90秒）へ</span>
             </Link>
             <a
               href="#reports-list"
@@ -214,6 +215,11 @@ export default function PledgesPortalClient({ data }: { data: PledgesData }) {
           </div>
         </div>
       </section>
+
+      {/* 構造サマリー（87.1点インタラクティブ分解バー ＆ 1期目→2期目引き継ぎSVGフロー図） */}
+      <div className="px-4">
+        <PledgesSummaryVisuals />
+      </div>
 
       {/* 1期目自己評価 87.1点の厳密な配点データ（折りたたみ式） */}
       <section className="px-4">
