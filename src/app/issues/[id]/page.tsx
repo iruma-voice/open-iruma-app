@@ -15,6 +15,7 @@ import TallyFeedback from '../../../components/TallyFeedback';
 import ArticleAnalyticsTracker from '../../../components/ArticleAnalyticsTracker';
 import IssueReadingView from '../../../components/issues/IssueReadingView';
 import type { EasyViewData } from '../../../types/issue-easy-view';
+import { getPledgesByIssueId } from '../../../lib/pledges';
 
 export async function generateStaticParams() {
   const dataPath = path.join(process.cwd(), 'src/data/issues_data.json');
@@ -101,6 +102,7 @@ export default async function IssueDetailPage({ params }: { params: Promise<{ id
   }
 
   const easyView = (issue.easyView || null) as EasyViewData | null;
+  const relatedPledges = getPledgesByIssueId(resolvedParams.id);
 
   // 詳細本文ブロックの共通描画（通常表示・タブ切替表示兼用）
   const renderDetailBlock = (isTabbed: boolean) => (
@@ -152,6 +154,36 @@ export default async function IssueDetailPage({ params }: { params: Promise<{ id
       )}
       
       <div className="px-5 pb-8">
+        {relatedPledges.length > 0 && (
+          <section className="mt-6 bg-slate-50 border border-slate-200 rounded-2xl p-4">
+            <div className="flex items-center justify-between gap-2 mb-2.5">
+              <h2 className="text-xs font-extrabold text-slate-900">
+                関連する市長公約の検証（{relatedPledges.length}件）
+              </h2>
+              <Link
+                href="/pledges"
+                className="text-[11px] font-bold text-sky-700 hover:underline shrink-0"
+              >
+                全件を見る
+              </Link>
+            </div>
+            <ul className="space-y-2">
+              {relatedPledges.slice(0, 6).map((pledge) => (
+                <li key={pledge.pledge_id}>
+                  <Link
+                    href={`/pledges/${pledge.pledge_id}`}
+                    className="block bg-white border border-slate-200 hover:border-slate-400 rounded-xl px-3 py-2 text-xs transition-colors"
+                  >
+                    <span className="font-mono text-[10px] font-bold text-slate-500 mr-1.5">
+                      {pledge.pledge_id}
+                    </span>
+                    <span className="font-bold text-slate-900">{pledge.title}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
         <ArticleReaction articleId={resolvedParams.id} />
         <TallyFeedback title={issue.title} />
       </div>

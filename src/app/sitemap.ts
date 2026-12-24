@@ -16,6 +16,11 @@ interface ReportCardsData {
   members?: Array<{ id: string }>;
 }
 
+interface PledgesSitemapData {
+  pledges?: Array<{ pledge_id: string }>;
+  reports?: Array<{ slug: string; updated?: string }>;
+}
+
 /**
  * 日付文字列を安全に Date へ変換する。無効または空の場合は現在日時を返す。
  */
@@ -54,6 +59,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/budget/guide`, lastModified: STATIC_LAST_MODIFIED, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${baseUrl}/budget/trends`, lastModified: STATIC_LAST_MODIFIED, changeFrequency: 'monthly', priority: 0.75 },
     { url: `${baseUrl}/report-cards`, lastModified: REPORT_CARDS_LAST_MODIFIED, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${baseUrl}/pledges`, lastModified: STATIC_LAST_MODIFIED, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${baseUrl}/news`, lastModified: STATIC_LAST_MODIFIED, changeFrequency: 'weekly', priority: 0.75 },
     { url: `${baseUrl}/proposals`, lastModified: STATIC_LAST_MODIFIED, changeFrequency: 'weekly', priority: 0.75 },
     { url: `${baseUrl}/sawakai`, lastModified: STATIC_LAST_MODIFIED, changeFrequency: 'weekly', priority: 0.75 },
@@ -103,11 +109,32 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.75,
     }));
 
+  // 5. 市長公約検証（全87項目・全14レポート）
+  const pledgesData = readJsonSafe<PledgesSitemapData>('pledges_data.json', {});
+  const pledgeRoutes: MetadataRoute.Sitemap = (pledgesData.pledges || [])
+    .filter((item) => Boolean(item.pledge_id))
+    .map((item) => ({
+      url: `${baseUrl}/pledges/${item.pledge_id}`,
+      lastModified: STATIC_LAST_MODIFIED,
+      changeFrequency: 'monthly',
+      priority: 0.75,
+    }));
+  const pledgeReportRoutes: MetadataRoute.Sitemap = (pledgesData.reports || [])
+    .filter((report) => Boolean(report.slug))
+    .map((report) => ({
+      url: `${baseUrl}/pledges/reports/${report.slug}`,
+      lastModified: parseValidDate(report.updated || '2026-12-24'),
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    }));
+
   return [
     ...staticRoutes,
     ...issueRoutes,
     ...budgetRoutes,
     ...newsRoutes,
     ...memberRoutes,
+    ...pledgeRoutes,
+    ...pledgeReportRoutes,
   ];
 }

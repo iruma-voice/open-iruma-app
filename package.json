@@ -7,11 +7,12 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "sync": "node --env-file=.env.local scripts/sync-articles.mjs && node --env-file=.env.local scripts/sync-budget.mjs && node --env-file=.env.local scripts/sync-news.mjs",
+    "sync": "node --env-file=.env.local scripts/sync-articles.mjs && node --env-file=.env.local scripts/sync-budget.mjs && node --env-file=.env.local scripts/sync-news.mjs && node --env-file=.env.local scripts/sync-pledges.mjs",
     "sync-articles": "node --env-file=.env.local scripts/sync-articles.mjs",
     "sync-budget": "node --env-file=.env.local scripts/sync-budget.mjs",
     "sync-disclosures": "node --env-file=.env.local scripts/sync-disclosures.mjs",
-    "sync-news": "node --env-file=.env.local scripts/sync-news.mjs"
+    "sync-news": "node --env-file=.env.local scripts/sync-news.mjs",
+    "sync-pledges": "node --env-file=.env.local scripts/sync-pledges.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.112.3",

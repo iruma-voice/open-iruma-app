@@ -63,6 +63,27 @@ export default function Home() {
         </div>
       </div>
 
+      {/* 🏛️ 市長公約の検証（独立セクション /pledges）への誘導バナー */}
+      <div className="px-4 mt-4">
+        <Link
+          href="/pledges"
+          className="block bg-white border border-slate-200 hover:border-slate-400 rounded-2xl p-4 shadow-xs transition-all active:scale-[0.99] group"
+        >
+          <div className="flex items-center justify-between gap-2 mb-1.5">
+            <span className="inline-block font-mono text-[10px] font-bold tracking-wider bg-slate-900 text-white px-2 py-0.5 rounded">
+              NEW // 全87項目・14レポート
+            </span>
+            <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-slate-900 group-hover:translate-x-0.5 transition-all shrink-0" />
+          </div>
+          <h2 className="text-[15px] font-extrabold text-slate-900 leading-snug mb-1">
+            市長公約の検証（1期目72項目・2期目15項目）
+          </h2>
+          <p className="text-[12px] text-slate-600 leading-relaxed">
+            「自己評価87.1点」の中身はどう作られた？ 1期目72項目・2期目15項目の進捗と、料金改定・待機児童・施設見直しなど暮らしの現実を一次資料で並べて検証しています。
+          </p>
+        </Link>
+      </div>
+
       {/* 📢 更新履歴・お知らせ */}
       <div className="px-4 mt-6">
         <section className="bg-white border border-gray-300 border-l-[4px] border-l-gray-900 p-4 sm:p-5 rounded-sm relative">
