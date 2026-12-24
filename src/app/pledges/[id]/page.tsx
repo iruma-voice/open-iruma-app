@@ -88,7 +88,7 @@ export default async function PledgeDetailPage({
         >
           <ChevronLeft className="w-6 h-6 text-slate-700" />
         </Link>
-        <div className="flex-1 min-w-0 pr-3">
+        <div className="flex-1 min-w-0 pr-2">
           <div className="text-[10px] font-bold text-slate-500 truncate">
             {pledge.term === 'term1' ? '1期目（RISE UP宣言）' : '2期目（市政改革3本柱）'} / {pledge.pledge_id}
           </div>
@@ -96,6 +96,12 @@ export default async function PledgeDetailPage({
             {pledge.title}
           </h1>
         </div>
+        <Link
+          href="/pledges/database"
+          className="shrink-0 inline-flex items-center px-2.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10px] font-bold transition-colors"
+        >
+          全87項目DB
+        </Link>
       </header>
 
       <div className="p-4 space-y-5">

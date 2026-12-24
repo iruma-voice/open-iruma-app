@@ -1,9 +1,12 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
 import {
+  ArrowLeft,
   ArrowRight,
+  ChevronDown,
   ChevronRight,
   FileText,
   GitCompareArrows,
@@ -60,14 +63,39 @@ function summarizeNote(note: string): string {
   return cleaned.length > 96 ? `${cleaned.slice(0, 96)}…` : cleaned;
 }
 
+const PAGE_SIZE = 10;
+
 export default function PledgesPortalClient({ data }: { data: PledgesData }) {
-  const [activeTab, setActiveTab] = useState<ActiveTab>('term1');
-  const [selectedTheme, setSelectedTheme] = useState<string>('all');
+  const searchParams = useSearchParams();
+  const initialTheme = searchParams.get('theme') || 'all';
+  const initialTabParam = searchParams.get('tab');
+  const initialTab: ActiveTab =
+    initialTabParam === 'handover' || initialTabParam === 'term2' ? initialTabParam : 'term1';
+
+  const [activeTab, setActiveTab] = useState<ActiveTab>(initialTab);
+  const [selectedTheme, setSelectedTheme] = useState<string>(initialTheme);
   const [keyword, setKeyword] = useState<string>('');
   const [term1Category, setTerm1Category] = useState<string>('all');
   const [term1Status, setTerm1Status] = useState<string>('all');
   const [handoverFilter, setHandoverFilter] = useState<string>('all');
   const [term2Pillar, setTerm2Pillar] = useState<string>('all');
+  const [visibleCount, setVisibleCount] = useState<number>(PAGE_SIZE);
+  const [showScoreDetail, setShowScoreDetail] = useState<boolean>(false);
+
+  // URLクエリが変わった場合にテーマ・タブを同期
+  useEffect(() => {
+    const t = searchParams.get('theme');
+    if (t) setSelectedTheme(t);
+    const tb = searchParams.get('tab');
+    if (tb === 'term1' || tb === 'handover' || tb === 'term2') {
+      setActiveTab(tb);
+    }
+  }, [searchParams]);
+
+  // 絞り込み条件変更時は表示件数を先頭10件へリセット
+  useEffect(() => {
+    setVisibleCount(PAGE_SIZE);
+  }, [activeTab, selectedTheme, keyword, term1Category, term1Status, handoverFilter, term2Pillar]);
 
   const term1Items = useMemo(
     () => data.pledges.filter((p) => p.term === 'term1'),
@@ -150,206 +178,145 @@ export default function PledgesPortalClient({ data }: { data: PledgesData }) {
 
   const { scoreBreakdown } = data;
   const maxWeighted = 100;
+  const displayedItems = useMemo(
+    () => filteredItems.slice(0, visibleCount),
+    [filteredItems, visibleCount]
+  );
 
   return (
-    <div className="w-full space-y-6">
-      {/* 冒頭⓪：この検証で問いかける3つの疑問（出発点の問い） */}
+    <div className="w-full space-y-5 max-w-2xl mx-auto">
+      {/* 冒頭案内：一般市民向けLPへの戻り導線 ＋ レポートへのショートカット */}
       <section className="px-4 pt-4">
-        <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm">
-          <span className="inline-block text-[10px] font-bold tracking-wider bg-slate-100 text-slate-700 px-2 py-0.5 rounded mb-2">
-            市民目線の検証ポイント
-          </span>
-          <h2 className="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 leading-snug mb-1.5">
-            この検証で問いかける3つの疑問
-          </h2>
-          <p className="text-xs text-slate-600 leading-relaxed mb-3.5">
-            「公約を達成すること」自体が目的化していないか、市民の暮らしの課題解決につながっているか。独自採点や善悪の断定はせず、一次資料の事実から3つの問いを整理しました。
-          </p>
-          <div className="space-y-2.5">
-            {data.coreQuestions.map((q) => (
-              <Link
-                key={q.id}
-                href={`/pledges/reports/${q.reportSlug}`}
-                className="block bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-xl p-3.5 transition-colors active:scale-[0.99]"
-              >
-                <div className="flex items-start gap-2.5">
-                  <span className="shrink-0 font-mono text-[11px] font-extrabold bg-slate-900 text-white px-2 py-0.5 rounded mt-0.5">
-                    {q.number}
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <h3 className="text-[13px] font-bold text-slate-900 leading-snug mb-1">
-                      {q.question}
-                    </h3>
-                    <p className="text-[11px] text-slate-600 leading-relaxed mb-2">
-                      {q.summary}
-                    </p>
-                    <span className="inline-flex items-center gap-1 text-[11px] font-bold text-sky-800">
-                      <span>{q.ctaLabel}</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </span>
-                  </div>
-                </div>
-              </Link>
-            ))}
+        <div className="bg-white border border-slate-200 rounded-2xl p-3.5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div className="min-w-0">
+            <div className="text-[10px] font-bold text-slate-500">
+              専門・精査向けデータベース（全{data.counts.total}項目・レポート{data.counts.reports}本）
+            </div>
+            <p className="text-xs text-slate-700 leading-relaxed mt-0.5">
+              内部管理ID・正確な配点根拠・一次資料リンクを検索・絞り込みできます。
+            </p>
+          </div>
+          <div className="flex items-center gap-2 shrink-0">
+            <Link
+              href="/pledges"
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-[11px] font-bold transition-colors"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span>2分でわかる解説へ</span>
+            </Link>
+            <a
+              href="#reports-list"
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-bold transition-colors"
+            >
+              <BookOpen className="w-3.5 h-3.5" />
+              <span>レポート({data.counts.reports})</span>
+            </a>
           </div>
         </div>
       </section>
 
-      {/* 冒頭①：1期目自己評価 87.1 点の構造分解 */}
+      {/* 1期目自己評価 87.1点の厳密な配点データ（折りたたみ式） */}
       <section className="px-4">
-        <div className="bg-slate-900 text-white rounded-2xl p-4 sm:p-5 border border-slate-800 shadow-sm">
-          <div className="flex items-center justify-between gap-2 mb-2">
-            <span className="text-[10px] font-bold tracking-wider uppercase bg-slate-800 text-slate-200 px-2 py-0.5 rounded">
-              1期目自己評価の構造分解
-            </span>
-            <span className="text-[10px] text-slate-400">
-              {scoreBreakdown.asOf}
-            </span>
-          </div>
-
-          <div className="flex items-baseline gap-2 mb-1">
-            <h2 className="text-lg font-extrabold tracking-tight text-white">
-              市の公表値 {scoreBreakdown.totalPublished.toFixed(1)}点
-            </h2>
-            <span className="text-xs text-slate-300">/ 100点（表紙表記 {scoreBreakdown.totalCoverRounded}点）</span>
-          </div>
-          <p className="text-xs text-slate-300 leading-relaxed mb-4">
-            独自採点や格付けは行わず、市が公表した配点構造・重複項目・記載範囲をそのまま分解して示しています。
-          </p>
-
-          {/* 公式配点構成の積み上げバー */}
-          <div className="mb-3">
-            <div className="w-full h-3.5 bg-slate-800 rounded-full overflow-hidden flex">
-              <div
-                className="bg-sky-400 h-full"
-                style={{ width: `${(scoreBreakdown.categories[0].weightedEarned / maxWeighted) * 100}%` }}
-                title="政策宣言 68.0点"
-              />
-              <div
-                className="bg-indigo-300 h-full"
-                style={{ width: `${(scoreBreakdown.categories[1].weightedEarned / maxWeighted) * 100}%` }}
-                title="条例宣言 9.1点"
-              />
-              <div
-                className="bg-slate-200 h-full"
-                style={{ width: `${(scoreBreakdown.categories[2].weightedEarned / maxWeighted) * 100}%` }}
-                title="行動宣言 10.0点"
-              />
-            </div>
-            <div className="grid grid-cols-3 gap-2 mt-2.5 text-[11px]">
-              <div className="bg-slate-800/80 rounded-lg p-2">
-                <div className="flex items-center gap-1.5 text-slate-300 mb-0.5">
-                  <span className="w-2 h-2 rounded-full bg-sky-400 shrink-0" />
-                  <span className="truncate">政策（60）</span>
-                </div>
-                <div className="font-bold text-white">68.0 / 80点</div>
-                <div className="text-[10px] text-slate-400">255/300（1.33点/件）</div>
+        <div className="bg-slate-900 text-white rounded-2xl border border-slate-800 shadow-xs overflow-hidden">
+          <button
+            type="button"
+            onClick={() => setShowScoreDetail((v) => !v)}
+            className="w-full px-4 py-3.5 flex items-center justify-between gap-2 text-left hover:bg-slate-800/60 transition-colors"
+          >
+            <div className="min-w-0">
+              <div className="text-[10px] font-bold text-slate-400">
+                1期目自己評価の配点構造データ（{scoreBreakdown.asOf}）
               </div>
-              <div className="bg-slate-800/80 rounded-lg p-2">
-                <div className="flex items-center gap-1.5 text-slate-300 mb-0.5">
-                  <span className="w-2 h-2 rounded-full bg-indigo-300 shrink-0" />
-                  <span className="truncate">条例（9）</span>
-                </div>
-                <div className="font-bold text-white">9.1 / 10点</div>
-                <div className="text-[10px] text-slate-400">41/45（1.11点/件）</div>
-              </div>
-              <div className="bg-slate-800/80 rounded-lg p-2">
-                <div className="flex items-center gap-1.5 text-slate-300 mb-0.5">
-                  <span className="w-2 h-2 rounded-full bg-slate-200 shrink-0" />
-                  <span className="truncate">行動（3）</span>
-                </div>
-                <div className="font-bold text-white">10.0 / 10点</div>
-                <div className="text-[10px] text-slate-400">15/15（3.33点/件）</div>
+              <div className="text-sm font-extrabold text-white mt-0.5">
+                市公表 {scoreBreakdown.totalPublished.toFixed(1)}点（厳密値 {scoreBreakdown.totalExact}点）の内訳を見る
               </div>
             </div>
-          </div>
+            <ChevronDown
+              className={`w-4 h-4 text-slate-300 shrink-0 transition-transform ${
+                showScoreDetail ? 'rotate-180' : ''
+              }`}
+            />
+          </button>
 
-          {/* 3つの構造ファクト */}
-          <div className="space-y-2 mt-4">
-            {scoreBreakdown.structuralFacts.map((fact) => (
-              <div key={fact.id} className="bg-slate-800/60 border border-slate-700/80 rounded-xl p-3">
-                <div className="flex items-baseline justify-between gap-2 mb-1">
-                  <span className="text-xs font-bold text-slate-100">{fact.label}</span>
-                  <span className="text-xs font-extrabold text-sky-300 shrink-0">{fact.value}</span>
+          {showScoreDetail && (
+            <div className="px-4 pb-4 pt-1 border-t border-slate-800">
+              {/* 公式配点構成の積み上げバー */}
+              <div className="mb-3 mt-2">
+                <div className="w-full h-3 bg-slate-800 rounded-full overflow-hidden flex">
+                  <div
+                    className="bg-sky-400 h-full"
+                    style={{ width: `${(scoreBreakdown.categories[0].weightedEarned / maxWeighted) * 100}%` }}
+                    title="政策宣言 68.0点"
+                  />
+                  <div
+                    className="bg-indigo-300 h-full"
+                    style={{ width: `${(scoreBreakdown.categories[1].weightedEarned / maxWeighted) * 100}%` }}
+                    title="条例宣言 9.1点"
+                  />
+                  <div
+                    className="bg-slate-200 h-full"
+                    style={{ width: `${(scoreBreakdown.categories[2].weightedEarned / maxWeighted) * 100}%` }}
+                    title="行動宣言 10.0点"
+                  />
                 </div>
-                <p className="text-[11px] text-slate-300 leading-relaxed">{fact.detail}</p>
+                <div className="grid grid-cols-3 gap-2 mt-2.5 text-[11px]">
+                  <div className="bg-slate-800/80 rounded-lg p-2">
+                    <div className="flex items-center gap-1.5 text-slate-300 mb-0.5">
+                      <span className="w-2 h-2 rounded-full bg-sky-400 shrink-0" />
+                      <span className="truncate">政策（60）</span>
+                    </div>
+                    <div className="font-bold text-white">68.0 / 80点</div>
+                    <div className="text-[10px] text-slate-400">255/300（1.3333点/件）</div>
+                  </div>
+                  <div className="bg-slate-800/80 rounded-lg p-2">
+                    <div className="flex items-center gap-1.5 text-slate-300 mb-0.5">
+                      <span className="w-2 h-2 rounded-full bg-indigo-300 shrink-0" />
+                      <span className="truncate">条例（9）</span>
+                    </div>
+                    <div className="font-bold text-white">9.11 / 10点</div>
+                    <div className="text-[10px] text-slate-400">41/45（1.1111点/件）</div>
+                  </div>
+                  <div className="bg-slate-800/80 rounded-lg p-2">
+                    <div className="flex items-center gap-1.5 text-slate-300 mb-0.5">
+                      <span className="w-2 h-2 rounded-full bg-slate-200 shrink-0" />
+                      <span className="truncate">行動（3）</span>
+                    </div>
+                    <div className="font-bold text-white">10.0 / 10点</div>
+                    <div className="text-[10px] text-slate-400">15/15（3.3333点/件）</div>
+                  </div>
+                </div>
               </div>
-            ))}
-          </div>
 
-          {/* 横断分析レポート導線 */}
-          <div className="mt-4 pt-3 border-t border-slate-800 grid grid-cols-2 gap-2">
-            <Link
-              href="/pledges/reports/cross-01"
-              className="flex items-center justify-between gap-1 bg-white text-slate-900 rounded-xl px-3 py-2 text-[11px] font-bold hover:bg-slate-100 transition-colors"
-            >
-              <span className="truncate">87.1点分解を読む</span>
-              <ArrowRight className="w-3.5 h-3.5 shrink-0" />
-            </Link>
-            <Link
-              href="/pledges/reports/cross-02"
-              className="flex items-center justify-between gap-1 bg-slate-800 text-slate-100 border border-slate-700 rounded-xl px-3 py-2 text-[11px] font-bold hover:bg-slate-700 transition-colors"
-            >
-              <span className="truncate">1→2期目の総括</span>
-              <ArrowRight className="w-3.5 h-3.5 shrink-0" />
-            </Link>
-          </div>
-        </div>
-      </section>
+              <div className="space-y-2 mt-3">
+                {scoreBreakdown.structuralFacts.map((fact) => (
+                  <div key={fact.id} className="bg-slate-800/60 border border-slate-700/80 rounded-xl p-3">
+                    <div className="flex items-baseline justify-between gap-2 mb-1">
+                      <span className="text-xs font-bold text-slate-100">{fact.label}</span>
+                      <span className="text-xs font-extrabold text-amber-300 shrink-0">{fact.value}</span>
+                    </div>
+                    <p className="text-[11px] text-slate-300 leading-relaxed">{fact.detail}</p>
+                  </div>
+                ))}
+              </div>
 
-      {/* 冒頭①-b：同時進行している現実（公約上の大型事業・広報 vs 暮らしの変化） */}
-      <section className="px-4">
-        <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-xs">
-          <div className="flex items-center justify-between gap-2 mb-1.5">
-            <span className="text-[10px] font-bold tracking-wider bg-slate-100 text-slate-700 px-2 py-0.5 rounded">
-              同時進行している現実
-            </span>
-            <Link
-              href="/pledges/reports/cross-02"
-              className="text-[11px] font-bold text-sky-800 hover:underline inline-flex items-center gap-0.5"
-            >
-              <span>総括を読む</span>
-              <ArrowRight className="w-3 h-3" />
-            </Link>
-          </div>
-          <h2 className="text-sm sm:text-base font-extrabold text-slate-900 leading-snug mb-1">
-            大型事業・広報と、日常の暮らしの負担・縮小
-          </h2>
-          <p className="text-[11px] text-slate-600 leading-relaxed mb-3">
-            公約に掲げられた事業と、同じ時期に議会可決・進行した生活面の変化を一次資料の数値で並べています。
-          </p>
-          <div className="space-y-2.5">
-            {data.realityContrast.map((row) => (
-              <Link
-                key={row.id}
-                href={`/pledges/${row.relatedPledgeId}`}
-                className="block rounded-xl border border-slate-200 hover:border-slate-400 bg-slate-50/70 p-3 transition-colors active:scale-[0.99]"
-              >
-                <div className="flex items-center justify-between gap-2 mb-2">
-                  <span className="text-[11px] font-extrabold text-slate-900">
-                    {row.theme}
-                  </span>
-                  <span className="font-mono text-[10px] text-slate-500 shrink-0">
-                    {row.relatedPledgeId} →
-                  </span>
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] leading-relaxed">
-                  <div className="bg-sky-50/80 border border-sky-200/80 rounded-lg p-2.5">
-                    <div className="text-[10px] font-bold text-sky-900 mb-0.5">
-                      公約事業・広報側
-                    </div>
-                    <div className="text-slate-800">{row.pledgeSide}</div>
-                  </div>
-                  <div className="bg-white border border-slate-200 rounded-lg p-2.5">
-                    <div className="text-[10px] font-bold text-slate-700 mb-0.5">
-                      暮らしの負担・変化側
-                    </div>
-                    <div className="text-slate-800">{row.citizenSide}</div>
-                  </div>
-                </div>
-              </Link>
-            ))}
-          </div>
+              <div className="mt-3 pt-3 border-t border-slate-800 grid grid-cols-2 gap-2">
+                <Link
+                  href="/pledges/reports/cross-01"
+                  className="flex items-center justify-between gap-1 bg-white text-slate-900 rounded-xl px-3 py-2 text-[11px] font-bold hover:bg-slate-100 transition-colors"
+                >
+                  <span className="truncate">87.1点分解レポート</span>
+                  <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+                </Link>
+                <Link
+                  href="/pledges/reports/cross-02"
+                  className="flex items-center justify-between gap-1 bg-slate-800 text-slate-100 border border-slate-700 rounded-xl px-3 py-2 text-[11px] font-bold hover:bg-slate-700 transition-colors"
+                >
+                  <span className="truncate">1→2期目の総括</span>
+                  <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+                </Link>
+              </div>
+            </div>
+          )}
         </div>
       </section>
 
@@ -569,21 +536,21 @@ export default function PledgesPortalClient({ data }: { data: PledgesData }) {
         {/* 件数ヘッダー */}
         <div className="flex items-center justify-between mb-2.5">
           <span className="text-xs font-bold text-slate-700">
-            該当件数：{filteredItems.length}件
+            該当件数：{filteredItems.length}件（{displayedItems.length}件を表示中）
           </span>
           <span className="text-[10px] text-slate-500">
             検証状態：全件検証済み
           </span>
         </div>
 
-        {/* 公約カード一覧 */}
+        {/* 公約カード一覧（10件ずつページネーション表示） */}
         {filteredItems.length === 0 ? (
           <div className="bg-white border border-dashed border-slate-300 rounded-xl p-8 text-center">
             <p className="text-xs text-slate-500">条件に一致する公約はありません。</p>
           </div>
         ) : (
           <div className="space-y-2.5">
-            {filteredItems.map((item) => {
+            {displayedItems.map((item) => {
               const carryoverMeta = item.term2_carryover_status
                 ? CARRYOVER_META[item.term2_carryover_status]
                 : null;
@@ -634,12 +601,31 @@ export default function PledgesPortalClient({ data }: { data: PledgesData }) {
                 </Link>
               );
             })}
+
+            {visibleCount < filteredItems.length && (
+              <div className="pt-2 grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
+                  className="py-2.5 px-3 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-xs font-bold text-slate-800 transition-colors"
+                >
+                  さらに{Math.min(PAGE_SIZE, filteredItems.length - visibleCount)}件を表示
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setVisibleCount(filteredItems.length)}
+                  className="py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-xs font-bold text-white transition-colors"
+                >
+                  残りすべて表示（{filteredItems.length}件）
+                </button>
+              </div>
+            )}
           </div>
         )}
       </section>
 
       {/* 深掘り検証レポート一覧（全14本） */}
-      <section className="px-4 pt-2">
+      <section id="reports-list" className="px-4 pt-2 scroll-mt-20">
         <h2 className="text-sm font-extrabold text-slate-900 mb-3 flex items-center gap-1.5">
           <BookOpen className="w-4 h-4 text-slate-600" />
           <span>深掘り検証レポート一覧（{data.reports.length}本）</span>

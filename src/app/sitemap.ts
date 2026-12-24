@@ -60,6 +60,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/budget/trends`, lastModified: STATIC_LAST_MODIFIED, changeFrequency: 'monthly', priority: 0.75 },
     { url: `${baseUrl}/report-cards`, lastModified: REPORT_CARDS_LAST_MODIFIED, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${baseUrl}/pledges`, lastModified: STATIC_LAST_MODIFIED, changeFrequency: 'weekly', priority: 0.9 },
+    { url: `${baseUrl}/pledges/database`, lastModified: STATIC_LAST_MODIFIED, changeFrequency: 'weekly', priority: 0.85 },
     { url: `${baseUrl}/news`, lastModified: STATIC_LAST_MODIFIED, changeFrequency: 'weekly', priority: 0.75 },
     { url: `${baseUrl}/proposals`, lastModified: STATIC_LAST_MODIFIED, changeFrequency: 'weekly', priority: 0.75 },
     { url: `${baseUrl}/sawakai`, lastModified: STATIC_LAST_MODIFIED, changeFrequency: 'weekly', priority: 0.75 },

@@ -68,7 +68,7 @@ export default async function PledgeReportDetailPage({
         >
           <ChevronLeft className="w-6 h-6 text-slate-700" />
         </Link>
-        <div className="flex-1 min-w-0 pr-3">
+        <div className="flex-1 min-w-0 pr-2">
           <div className="text-[10px] font-bold text-slate-500 truncate">
             {report.groupLabel}
             {report.updated ? ` / 更新: ${report.updated}` : ''}
@@ -77,6 +77,12 @@ export default async function PledgeReportDetailPage({
             {report.title}
           </h1>
         </div>
+        <Link
+          href="/pledges/database"
+          className="shrink-0 inline-flex items-center px-2.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10px] font-bold transition-colors"
+        >
+          全87項目DB
+        </Link>
       </header>
 
       {/* 関連公約 ID チップ */}
