@@ -92,26 +92,26 @@ export default function IssueSlideVisual({
     <div className="relative w-full h-[208px] shrink-0 overflow-hidden bg-[#F6F2E9] border-b border-slate-200 select-none">
       {/* 公文書ハイライト型は元アスペクト比一致ラッパーでマーカー座標ズレを防止 */}
       {motionData?.type === 'doc_highlight' ? (
-        <div className="w-full h-full flex items-center justify-center p-2 bg-[#EFE9DB]">
+        <div className="w-full h-full flex flex-col items-center justify-center p-2 pb-6 bg-[#EFE9DB]">
           <div
             style={{ aspectRatio: motionData.aspectRatio || '890 / 495' }}
-            className="relative w-full max-w-full max-h-full bg-white border border-slate-300 shadow-sm rounded-sm overflow-hidden"
+            className="relative w-full max-w-full max-h-full bg-white border border-slate-300 shadow-sm rounded-sm overflow-visible"
           >
             <img
               src={visual.image}
               alt={visual.alt}
-              className="w-full h-full object-fill"
+              className="w-full h-full object-fill rounded-sm"
               loading="eager"
             />
             {isActive &&
               motionData.highlightRects.map((rect, idx) => (
                 <motion.div
                   key={`${animKey}-${idx}`}
-                  initial={{ scaleX: 0 }}
-                  animate={{ scaleX: 1 }}
+                  initial={{ scaleX: 0, opacity: 0 }}
+                  animate={{ scaleX: 1, opacity: 1 }}
                   transition={{
-                    duration: 0.55,
-                    delay: 0.2 + idx * 0.28,
+                    duration: 0.5,
+                    delay: 0.18 + idx * 0.25,
                     ease: 'easeOut',
                   }}
                   style={{
@@ -120,14 +120,30 @@ export default function IssueSlideVisual({
                     width: `${rect.widthPct}%`,
                     height: `${rect.heightPct}%`,
                   }}
-                  className="absolute origin-left bg-yellow-300/55 mix-blend-multiply rounded-[2px] pointer-events-none"
-                />
+                  className={
+                    rect.bordered
+                      ? 'absolute origin-left border-2 border-amber-600 bg-amber-300/25 rounded-[3px] pointer-events-none'
+                      : 'absolute origin-left bg-yellow-300/55 mix-blend-multiply rounded-[2px] pointer-events-none'
+                  }
+                >
+                  {rect.badge && (
+                    <span className="absolute -top-2.5 -left-2.5 w-4 h-4 rounded-full bg-amber-700 text-white text-[9.5px] font-black flex items-center justify-center shadow-xs">
+                      {rect.badge}
+                    </span>
+                  )}
+                </motion.div>
               ))}
           </div>
-          {motionData.caption && (
-            <span className="absolute bottom-1.5 left-2.5 px-2 py-0.5 rounded bg-slate-900/80 text-white text-[10px] font-bold pointer-events-none">
-              {motionData.caption}
+          {motionData.bottomCallout ? (
+            <span className="absolute bottom-1 inset-x-2 text-center px-2 py-0.5 rounded bg-amber-700 text-white text-[9.5px] leading-tight font-extrabold shadow-xs pointer-events-none">
+              {motionData.bottomCallout}
             </span>
+          ) : (
+            motionData.caption && (
+              <span className="absolute bottom-1.5 left-2.5 px-2 py-0.5 rounded bg-slate-900/80 text-white text-[10px] font-bold pointer-events-none">
+                {motionData.caption}
+              </span>
+            )
           )}
         </div>
       ) : stageStyle === 'document' ? (

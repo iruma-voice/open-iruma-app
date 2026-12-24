@@ -15,6 +15,8 @@ interface IssueSwipeDeckProps {
   articleId: string;
   slides: EasyViewSlide[];
   onSwitchToDetail: () => void;
+  /** true のとき見出し・本文・出典の行数制限を解除し全文を表示する */
+  expandText?: boolean;
 }
 
 /**
@@ -25,6 +27,7 @@ export default function IssueSwipeDeck({
   articleId,
   slides,
   onSwitchToDetail,
+  expandText = false,
 }: IssueSwipeDeckProps) {
   const scrollContainerRef = useRef<HTMLDivElement | null>(null);
   const cardRefs = useRef<(HTMLElement | null)[]>([]);
@@ -213,7 +216,9 @@ export default function IssueSwipeDeck({
                 ref={(el) => {
                   cardRefs.current[idx] = el;
                 }}
-                className="snap-center shrink-0 w-[86%] rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden flex flex-col h-[396px]"
+                className={`snap-center shrink-0 w-[86%] rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden flex flex-col ${
+                  expandText ? 'min-h-[416px] h-auto' : 'h-[396px]'
+                }`}
               >
                 <IssueSlideVisual
                   slide={slide}
@@ -230,23 +235,48 @@ export default function IssueSwipeDeck({
                 />
 
                 {/* 下半分：短文テキスト帯 */}
-                <div className="p-3.5 flex-1 flex flex-col justify-between bg-white min-h-0">
+                <div className="p-3.5 flex-1 flex flex-col justify-between bg-white min-h-0 gap-2.5">
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-[10px] font-mono font-bold text-slate-400">
                         STEP {slide.step}/{slides.length}
                       </span>
                     </div>
-                    <h3 className="text-[15.5px] font-black text-slate-900 leading-snug line-clamp-2">
+                    <h3
+                      className={`text-[15.5px] font-black text-slate-900 leading-snug ${
+                        expandText ? '' : 'line-clamp-2'
+                      }`}
+                    >
                       {slide.headline}
                     </h3>
-                    <p className="text-[12.5px] text-slate-700 leading-relaxed line-clamp-3">
-                      {summaryText}
-                    </p>
+                    {expandText && slide.points.length > 1 ? (
+                      <div className="space-y-1.5">
+                        {slide.points.map((pt, pIdx) => (
+                          <p
+                            key={pIdx}
+                            className="text-[12.5px] text-slate-700 leading-relaxed"
+                          >
+                            {pt}
+                          </p>
+                        ))}
+                      </div>
+                    ) : (
+                      <p
+                        className={`text-[12.5px] text-slate-700 leading-relaxed ${
+                          expandText ? '' : 'line-clamp-3'
+                        }`}
+                      >
+                        {summaryText}
+                      </p>
+                    )}
                   </div>
 
                   <div className="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
-                    <span className="text-[10px] text-slate-500 font-medium truncate">
+                    <span
+                      className={`text-[10px] text-slate-500 font-medium ${
+                        expandText ? 'leading-snug' : 'truncate'
+                      }`}
+                    >
                       出典：{slide.sourceLabel}
                     </span>
                     {isLast && (

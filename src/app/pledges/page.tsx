@@ -6,16 +6,16 @@ import PledgesLandingClient from '../../components/pledges/PledgesLandingClient'
 import TallyFeedback from '../../components/TallyFeedback';
 
 export const metadata: Metadata = {
-  title: '杉島理一郎市長の公約「87.1点」を90秒の紙芝居で検証｜市長公約の検証',
+  title: '杉島理一郎市長の公約「87.1点」を紙芝居と一次資料で検証｜市長公約の検証',
   description:
-    '入間市長・杉島理一郎氏は1期目の公約を「87.1点」と自己評価しました（令和6年6月・市公式HP公表）。公式PDFのスクショと議事録から見えた「手続き中心（76.4%）」「二重計上」と暮らしへの影響を全8枚の紙芝居で分かりやすく解説します。',
+    '入間市長・杉島理一郎氏は1期目の公約を「87.1点」と自己評価しました（令和6年6月・市公式HP公表）。待機児童・公園遊具・給食費・上下水道値上げなど暮らしの実感と公式PDFのズレを全8枚の紙芝居と図解で検証します。',
   alternates: {
     canonical: '/pledges',
   },
   openGraph: {
     title: '入間市長・杉島理一郎氏の公約「87.1点」を一次資料で検証 | いるまオープン議会',
     description:
-      '公式PDF原本と議会資料から見えた「点数のカラクリ」と「暮らしへの影響」を全8枚の紙芝居（90秒）で解説。全87項目データベース・詳細レポート14本も公開中。',
+      '公式PDF原本と議会資料から見えた、子育て・家計の実態と「87.1点」のズレを全8枚の紙芝居と図解で公開。全87項目データベース・詳細レポート14本も収録。',
     type: 'website',
     images: [{ url: '/images/ogp/top.png', width: 1200, height: 630 }],
   },
@@ -36,22 +36,19 @@ export default function PledgesPage() {
 
   return (
     <main className="min-h-screen bg-slate-50 pb-36">
-      {/* スティッキーヘッダー */}
-      <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-xl border-b border-slate-200/80 h-[60px] flex items-center px-2 shadow-[0_2px_10px_-3px_rgba(0,0,0,0.02)]">
+      {/* スティッキーヘッダー（タイトル重複を避けて1行に簡潔化） */}
+      <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-xl border-b border-slate-200/80 h-[52px] flex items-center px-2 shadow-[0_2px_10px_-3px_rgba(0,0,0,0.02)]">
         <Link
           href="/"
-          className="mr-1 flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full hover:bg-slate-100 transition-colors"
+          className="mr-1 flex items-center justify-center min-w-[40px] min-h-[40px] rounded-full hover:bg-slate-100 transition-colors"
           aria-label="トップページへ戻る"
         >
-          <ChevronLeft className="w-6 h-6 text-slate-700" />
+          <ChevronLeft className="w-5 h-5 text-slate-700" />
         </Link>
         <div className="flex-1 min-w-0 pr-2">
-          <div className="text-[10px] font-bold text-slate-500 truncate">
-            入間市長・杉島理一郎氏の公約検証
+          <div className="text-xs font-extrabold text-slate-800 truncate">
+            市長公約の検証
           </div>
-          <h1 className="text-sm font-extrabold text-slate-900 truncate">
-            市長公約「87.1点」の紙芝居（90秒）
-          </h1>
         </div>
         <Link
           href="/pledges/database"

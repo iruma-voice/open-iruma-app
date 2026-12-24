@@ -39,6 +39,8 @@ export interface SlideHighlightRect {
   leftPct: number;
   widthPct: number;
   heightPct: number;
+  badge?: string;
+  bordered?: boolean;
 }
 
 export interface SlideBadgeItem {
@@ -69,6 +71,7 @@ export type SlideMotion =
       type: 'doc_highlight';
       aspectRatio?: string;
       caption?: string;
+      bottomCallout?: string;
       highlightRects: SlideHighlightRect[];
     }
   | {
